@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Person English Class — Speaking &amp; Listening Studio</title>
+  <title>Person English Class — CEFR Speaking &amp; Listening Studio</title>
 
   <link rel="stylesheet" href="css/style.css">
 
@@ -15,13 +15,13 @@
     :root {
       --bg-canvas: #fff7ed;
       --surface: #ffffff;
-      --surface-soft: #fef3c7;
       --accent-orange: #ea580c;
       --accent-coral: #f97316;
       --accent-indigo: #4338ca;
       --accent-indigo-soft: #eef2ff;
       --accent-green: #15803d;
       --accent-green-soft: #dcfce7;
+      --accent-amber-soft: #fef3c7;
       --text-main: #18181b;
       --text-sub: #52525b;
       --line: #fed7aa;
@@ -43,9 +43,8 @@
       line-height: 1.55;
     }
 
-    /* Topbar compacta e moderna */
     .topbar {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
       position: sticky;
@@ -54,7 +53,7 @@
     }
 
     .topbar-inner {
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
       padding: 14px 20px;
       display: flex;
@@ -67,14 +66,13 @@
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .brand-name {
       font-size: 1.25rem;
       font-weight: 800;
-      color: var(--text-main);
       letter-spacing: -0.03em;
     }
 
@@ -90,9 +88,10 @@
     .quick-nav {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
       font-size: 0.9rem;
       font-weight: 600;
+      flex-wrap: wrap;
     }
 
     .quick-nav a {
@@ -113,45 +112,42 @@
       box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
     }
 
-    /* Main Studio Layout (2 colunas no desktop) */
     .studio-wrap {
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 28px 20px 56px;
+      padding: 24px 20px 52px;
       display: grid;
-      grid-template-columns: 320px 1fr;
+      grid-template-columns: 330px 1fr;
       gap: 24px;
       align-items: start;
     }
 
-    /* Sidebar esquerda: Resumo + Seletor de Lições */
     .sidebar {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
       position: sticky;
-      top: 78px;
+      top: 76px;
     }
 
     .hero-mini {
       background: linear-gradient(145deg, #fffedd 0%, #ffedd5 100%);
       border: 1.5px solid var(--line);
       border-radius: 24px;
-      padding: 22px;
+      padding: 20px;
     }
 
     .hero-mini h1 {
       margin: 0 0 8px;
-      font-size: 1.55rem;
+      font-size: 1.48rem;
       line-height: 1.18;
       font-weight: 800;
       letter-spacing: -0.03em;
-      color: var(--text-main);
     }
 
     .hero-mini p {
-      margin: 0 0 16px;
-      font-size: 0.92rem;
+      margin: 0 0 14px;
+      font-size: 0.9rem;
       color: var(--text-sub);
     }
 
@@ -182,20 +178,45 @@
       color: var(--text-sub);
     }
 
-    .lesson-switcher {
+    .panel-card {
       background: var(--surface);
       border: 1.5px solid #e4e4e7;
       border-radius: 24px;
       padding: 18px;
     }
 
-    .switcher-label {
-      font-size: 0.78rem;
+    .panel-label {
+      font-size: 0.75rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--text-sub);
+      margin-bottom: 10px;
+    }
+
+    .mode-row, .cefr-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
       margin-bottom: 12px;
+    }
+
+    .chip-btn {
+      background: #f4f4f5;
+      border: 1.5px solid #e4e4e7;
+      color: var(--text-main);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .chip-btn.active {
+      background: var(--accent-indigo);
+      border-color: var(--accent-indigo);
+      color: #ffffff;
     }
 
     .topic-stack {
@@ -210,10 +231,10 @@
       background: #fafafa;
       border: 1.5px solid #e4e4e7;
       color: var(--text-main);
-      padding: 12px 14px;
+      padding: 11px 13px;
       border-radius: 14px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
       transition: all 0.15s ease;
       font-family: inherit;
@@ -231,7 +252,6 @@
       box-shadow: 0 6px 16px rgba(67, 56, 202, 0.22);
     }
 
-    /* Bancada principal à direita */
     .stage-panel {
       background: var(--surface);
       border: 1.5px solid #e4e4e7;
@@ -246,9 +266,9 @@
       align-items: flex-start;
       gap: 16px;
       flex-wrap: wrap;
-      padding-bottom: 20px;
+      padding-bottom: 18px;
       border-bottom: 1.5px dashed #e4e4e7;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .level-chip {
@@ -264,13 +284,40 @@
 
     .stage-top h2 {
       margin: 0;
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
 
+    .meta-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .twist-banner {
+      background: var(--accent-indigo-soft);
+      border: 1px solid #c7d2fe;
+      color: var(--accent-indigo);
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .br-banner {
+      background: var(--accent-amber-soft);
+      border: 1px solid #fde68a;
+      color: #78350f;
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
     .module-block {
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
 
     .module-block:last-child {
@@ -278,9 +325,6 @@
     }
 
     .module-head {
-      display: flex;
-      align-items: center;
-      gap: 8px;
       font-size: 0.82rem;
       font-weight: 800;
       text-transform: uppercase;
@@ -289,10 +333,9 @@
       margin-bottom: 12px;
     }
 
-    /* Chunks em cards horizontais limpos */
     .chunks-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
       gap: 14px;
     }
 
@@ -316,7 +359,7 @@
 
     .phrase-en {
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: var(--text-main);
     }
 
@@ -351,7 +394,7 @@
     }
 
     .chunk-note {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text-sub);
       margin: 0;
     }
@@ -378,7 +421,6 @@
       color: var(--accent-indigo);
     }
 
-    /* Roleplay Card */
     .roleplay-card {
       background: #f8fafc;
       border: 1.5px solid #e2e8f0;
@@ -391,12 +433,12 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .partner-quote {
-      margin: 4px 0 8px;
-      font-size: 1.05rem;
+      margin: 4px 0 6px;
+      font-size: 1.04rem;
       font-weight: 700;
       color: var(--text-main);
     }
@@ -413,7 +455,7 @@
       border: 1.5px solid #cbd5e1;
       border-radius: 14px;
       padding: 12px 14px;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       font-weight: 500;
       color: var(--text-main);
       cursor: pointer;
@@ -452,7 +494,6 @@
       display: block;
     }
 
-    /* Recall Box */
     .recall-card {
       background: #fffbeb;
       border: 1.5px solid #fde68a;
@@ -464,7 +505,7 @@
       margin: 0 0 12px;
       font-weight: 600;
       color: #78350f;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
 
     .recall-bar {
@@ -506,11 +547,10 @@
       font-size: 0.92rem;
     }
 
-    /* Seção inferior compacta (Método, Trilha e Contato) */
     .lower-band {
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 0 20px 64px;
+      padding: 0 20px 60px;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 24px;
@@ -533,7 +573,7 @@
       margin: 0;
       padding-left: 18px;
       color: var(--text-sub);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     .mini-list li {
@@ -576,6 +616,7 @@
       .sidebar {
         position: static;
       }
+      .meta-strip,
       .lower-band {
         grid-template-columns: 1fr;
       }
@@ -588,23 +629,22 @@
     <div class="topbar-inner">
       <div class="brand-group">
         <span class="brand-name">Person English Class</span>
-        <span class="brand-pill">A2 → B2 • Speaking Lab</span>
+        <span class="brand-pill">CEFR A2 → B2 • Active Lab</span>
       </div>
 
       <nav class="quick-nav">
         <a href="#studio">Practice</a>
-        <a href="#method-track">Method</a>
-        <a href="#contact-card" class="pill-cta">Free Session</a>
+        <a href="#method-track">CEFR Track</a>
+        <a href="#contact-card" class="pill-cta">Placement / Session</a>
       </nav>
     </div>
   </header>
 
   <main id="studio" class="studio-wrap">
-    <!-- Coluna esquerda: Progresso + Seletor de cenários -->
     <aside class="sidebar">
       <section class="hero-mini">
-        <h1>Speak naturally in real scenarios</h1>
-        <p>Listen, shadow out loud, toggle 🌐 translations only when needed, and practice active responses.</p>
+        <h1>Train speaking with real tasks</h1>
+        <p>Filter by CEFR level, switch study modes, toggle 🌐 translations on demand, and practice active recall.</p>
 
         <div class="metrics-row">
           <div class="metric-box">
@@ -622,20 +662,39 @@
         </div>
       </section>
 
-      <section class="lesson-switcher">
-        <div class="switcher-label">Scenarios</div>
+      <section class="panel-card">
+        <div class="panel-label">Mode</div>
+        <div class="mode-row" id="modeButtons">
+          <button type="button" class="chip-btn active" data-mode="session">Session</button>
+          <button type="button" class="chip-btn" data-mode="review">Due Review</button>
+          <button type="button" class="chip-btn" data-mode="diagnostic">Diagnostic</button>
+        </div>
+
+        <div class="panel-label">CEFR Level</div>
+        <div class="cefr-row" id="cefrButtons">
+          <button type="button" class="chip-btn active" data-cefr="ALL">All</button>
+          <button type="button" class="chip-btn" data-cefr="A2">A2</button>
+          <button type="button" class="chip-btn" data-cefr="B1">B1</button>
+          <button type="button" class="chip-btn" data-cefr="B2">B2</button>
+        </div>
+
+        <div class="panel-label">Curriculum Units</div>
         <div class="topic-stack" id="topicButtons"></div>
       </section>
     </aside>
 
-    <!-- Coluna direita: Bancada ativa -->
     <section class="stage-panel" id="labWorkspace">
       <div class="stage-top">
         <div>
-          <span class="level-chip" id="labLevel">Level A2</span>
-          <h2 id="labTitle">Loading scenario...</h2>
+          <span class="level-chip" id="labLevel">A2 • Unit</span>
+          <h2 id="labTitle">Loading unit...</h2>
         </div>
         <button type="button" class="btn-sound" id="btnPlayAll">🔊 Play All Chunks</button>
+      </div>
+
+      <div class="meta-strip">
+        <div class="twist-banner" id="twistBox"></div>
+        <div class="br-banner" id="brTrapBox"></div>
       </div>
 
       <div class="module-block">
@@ -644,7 +703,7 @@
       </div>
 
       <div class="module-block">
-        <div class="module-head">02 • Interactive Roleplay</div>
+        <div class="module-head">02 • Roleplay with Twist</div>
         <div class="roleplay-card">
           <div class="partner-row">
             <div>
@@ -654,7 +713,7 @@
             <button type="button" class="btn-globe" id="btnTogglePromptTr" title="Toggle translation" aria-label="Toggle translation">🌐</button>
           </div>
           <div class="tr-drawer" id="roleplayPromptTr" style="margin-bottom:10px;"></div>
-          <button type="button" class="btn-sound" id="btnPlayRoleplay" style="margin-bottom:12px;">🔊 Listen to Partner</button>
+          <button type="button" class="btn-sound" id="btnPlayRoleplay" style="margin-bottom:12px;">🔊 Hear Partner</button>
 
           <div class="choices-col" id="roleplayOptions"></div>
           <div class="msg-box" id="roleplayFeedback"></div>
@@ -662,11 +721,11 @@
       </div>
 
       <div class="module-block">
-        <div class="module-head">03 • Active Recall</div>
+        <div class="module-head">03 • Active Recall Challenge</div>
         <div class="recall-card">
           <p class="recall-text" id="recallSituation"></p>
           <div class="recall-bar">
-            <input type="text" id="recallInput" class="recall-field" placeholder="Type your answer in English...">
+            <input type="text" id="recallInput" class="recall-field" placeholder="Type your response in English...">
             <button type="button" class="btn-indigo" id="btnCheckRecall">Check</button>
             <button type="button" class="btn-outline" id="btnShowSample">Model</button>
           </div>
@@ -678,16 +737,16 @@
 
   <section id="method-track" class="lower-band">
     <div class="info-card">
-      <h3>Method &amp; A2 → B2 Track</h3>
+      <h3>CEFR Progression &amp; Method</h3>
       <ul class="mini-list">
-        <li><strong>Lexical Chunks:</strong> Ready-made expressions used in real speech instead of isolated grammar rules.</li>
-        <li><strong>Shadowing:</strong> Listen at 1.0x or 0.75x and repeat immediately to train rhythm and intonation.</li>
-        <li><strong>A2 → B2 Progression:</strong> Everyday &amp; social → travel &amp; delays → workplace updates → polite opinions.</li>
+        <li><strong>A2 Consolidation:</strong> Routine, past weekend, plans, comparisons, requests, and basic experiences.</li>
+        <li><strong>B1 Expansion:</strong> Past narratives, work milestones, conditions, opinions, travel issues, and habits.</li>
+        <li><strong>B2 Nuance:</strong> Viewpoints, past analysis, deduction, trade-offs, meetings, and natural speech.</li>
       </ul>
     </div>
 
     <div class="info-card" id="contact-card">
-      <h3>Book a Free Trial Class</h3>
+      <h3>Diagnostic / Study Request</h3>
       <form id="contactForm">
         <div class="field-row">
           <label for="name">Name</label>
@@ -698,30 +757,50 @@
           <input type="email" id="email" name="email" placeholder="you@example.com" required>
         </div>
         <div class="field-row">
-          <label for="level">Target / Current Level</label>
+          <label for="level">Target / Current CEFR Level</label>
           <select id="level" name="level">
-            <option value="A2">A2 — Pre-Intermediate</option>
-            <option value="B1">B1 — Intermediate</option>
+            <option value="A2">A2 — Consolidation</option>
+            <option value="B1">B1 — Independent User</option>
             <option value="B2">B2 — Upper-Intermediate</option>
           </select>
         </div>
-        <button type="submit" class="btn-indigo">Request Session</button>
+        <button type="submit" class="btn-indigo">Save Request</button>
         <p id="formStatus" class="msg-box" style="margin-top:10px;"></p>
       </form>
     </div>
   </section>
 
   <footer>
-    Person English Class • A2 → B2 Speaking &amp; Listening Studio
+    Person English Class • CEFR A2 → B2 Speaking &amp; Listening Studio
   </footer>
 
   <script src="js/lessons.js"></script>
   <script src="js/script.js"></script>
   <script>
-    const scenarios = typeof LESSONS_DATA !== 'undefined' ? LESSONS_DATA : [];
-    const STORAGE_KEY = 'person_english_studio_v2';
+    const allScenarios = typeof LESSONS_DATA !== 'undefined' ? LESSONS_DATA : [];
+    const STORAGE_KEY = 'person_english_cefr_v1';
     let progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"completed":[],"score":0,"listens":0}');
+
+    let activeCefr = 'ALL';
+    let activeMode = 'session';
     let currentIndex = 0;
+
+    function getVisibleScenarios() {
+      let list = activeCefr === 'ALL'
+        ? allScenarios
+        : allScenarios.filter(item => item.cefr === activeCefr);
+
+      if (activeMode === 'review') {
+        const pending = list.filter(item => !progress.completed.includes(item.id));
+        if (pending.length) list = pending;
+      } else if (activeMode === 'diagnostic') {
+        // Ordem progressiva para sondagem de nível
+        const order = { A2: 1, B1: 2, B2: 3 };
+        list = [...list].sort((a, b) => (order[a.cefr] || 9) - (order[b.cefr] || 9));
+      }
+
+      return list.length ? list : allScenarios;
+    }
 
     function saveProgress() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
@@ -729,7 +808,7 @@
     }
 
     function updateStatsUI() {
-      document.getElementById('statCompleted').textContent = `${progress.completed.length}/${scenarios.length}`;
+      document.getElementById('statCompleted').textContent = `${progress.completed.length}/${allScenarios.length}`;
       document.getElementById('statScore').textContent = progress.score;
       document.getElementById('statListens').textContent = progress.listens;
     }
@@ -758,9 +837,12 @@
     }
 
     function renderTopicTabs() {
+      const list = getVisibleScenarios();
+      if (currentIndex >= list.length) currentIndex = 0;
+
       const container = document.getElementById('topicButtons');
       container.innerHTML = '';
-      scenarios.forEach((sc, idx) => {
+      list.forEach((sc, idx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         const isDone = progress.completed.includes(sc.id);
@@ -776,12 +858,172 @@
     }
 
     function renderScenario(idx) {
-      if (!scenarios.length) return;
-      const sc = scenarios[idx];
-      document.getElementById('labLevel').textContent = sc.level;
+      const list = getVisibleScenarios();
+      if (!list.length) return;
+      const sc = list[idx] || list[0];
+
+      const modeSuffix = activeMode === 'diagnostic'
+        ? ' • Diagnostic Check'
+        : activeMode === 'review'
+        ? ' • Review Focus'
+        : ' • Guided Session';
+
+      document.getElementById('labLevel').textContent = `${sc.level}${modeSuffix}`;
       document.getElementById('labTitle').textContent = sc.title;
+      document.getElementById('twistBox').textContent = sc.twist || 'Twist: Handle a sudden change in plan naturally.';
+      document.getElementById('brTrapBox').textContent = sc.brTrap || 'Tip: Avoid literal translation from Portuguese.';
 
       const chunkList = document.getElementById('chunkList');
       chunkList.innerHTML = '';
       sc.chunks.forEach((chunk, cIdx) => {
-        const div = document.createElement('div'
+        const div = document.createElement('div');
+        div.className = 'chunk-card';
+        const trId = `tr-${sc.id}-${cIdx}`;
+        div.innerHTML = `
+          <div>
+            <div class="phrase-line">
+              <div class="phrase-en">"${chunk.phrase}"</div>
+              <button type="button" class="btn-globe" data-target="${trId}" title="Toggle translation" aria-label="Toggle translation">🌐</button>
+            </div>
+            <div class="tr-drawer" id="${trId}" style="margin-top:8px;">${chunk.translation || ''}</div>
+            <p class="chunk-note" style="margin-top:8px;">${chunk.meaning}</p>
+          </div>
+          <div class="audio-row">
+            <button type="button" class="btn-sound" data-rate="1">🔊 1.0x</button>
+            <button type="button" class="btn-sound" data-rate="0.75">🐢 0.75x</button>
+          </div>
+        `;
+
+        const trBtn = div.querySelector('.btn-globe');
+        const trBox = div.querySelector('.tr-drawer');
+        trBtn.addEventListener('click', () => {
+          const open = trBox.classList.toggle('open');
+          trBtn.classList.toggle('active', open);
+        });
+
+        div.querySelectorAll('.btn-sound').forEach(btn => {
+          btn.addEventListener('click', () => {
+            speakEnglish(chunk.phrase, parseFloat(btn.dataset.rate));
+          });
+        });
+
+        chunkList.appendChild(div);
+      });
+
+      document.getElementById('btnPlayAll').onclick = () => {
+        speakEnglish(sc.chunks.map(c => c.phrase).join(' ... '), 0.95);
+      };
+
+      document.getElementById('roleplaySpeaker').textContent = sc.roleplay.speaker;
+      document.getElementById('roleplayPrompt').textContent = `"${sc.roleplay.prompt}"`;
+
+      const promptTrBox = document.getElementById('roleplayPromptTr');
+      const promptTrBtn = document.getElementById('btnTogglePromptTr');
+      promptTrBox.textContent = sc.roleplay.promptTranslation || '';
+      promptTrBox.classList.remove('open');
+      promptTrBtn.classList.remove('active');
+      promptTrBtn.onclick = () => {
+        const open = promptTrBox.classList.toggle('open');
+        promptTrBtn.classList.toggle('active', open);
+      };
+
+      document.getElementById('btnPlayRoleplay').onclick = () => speakEnglish(sc.roleplay.prompt, 1.0);
+
+      const optionsList = document.getElementById('roleplayOptions');
+      const feedbackBox = document.getElementById('roleplayFeedback');
+      optionsList.innerHTML = '';
+      feedbackBox.className = 'msg-box';
+      feedbackBox.textContent = '';
+
+      sc.roleplay.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'choice-btn';
+        btn.textContent = opt.text;
+        btn.addEventListener('click', () => {
+          optionsList.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('ok', 'no'));
+          btn.classList.add(opt.correct ? 'ok' : 'no');
+          feedbackBox.textContent = opt.feedback;
+          feedbackBox.className = 'msg-box show';
+          if (opt.correct) {
+            speakEnglish(opt.text, 1.0);
+            progress.score += 10;
+            saveProgress();
+          }
+        });
+        optionsList.appendChild(btn);
+      });
+
+      document.getElementById('recallSituation').textContent = sc.recall.situation;
+      const recallInput = document.getElementById('recallInput');
+      const recallFeedback = document.getElementById('recallFeedback');
+      recallInput.value = '';
+      recallFeedback.className = 'msg-box';
+      recallFeedback.textContent = '';
+
+      document.getElementById('btnCheckRecall').onclick = () => {
+        const answer = recallInput.value.trim().toLowerCase();
+        if (!answer) {
+          recallFeedback.textContent = 'Type your response in English first.';
+          recallFeedback.className = 'msg-box show';
+          return;
+        }
+        const matched = sc.recall.keywords.some(kw => answer.includes(kw));
+        if (matched) {
+          recallFeedback.textContent = `Solid attempt! Model: "${sc.recall.sample}" (+20 pts)`;
+          recallFeedback.className = 'msg-box show';
+          speakEnglish(sc.recall.sample, 1.0);
+          markScenarioComplete(sc.id, 20);
+        } else {
+          recallFeedback.textContent = `Good try! Model: "${sc.recall.sample}"`;
+          recallFeedback.className = 'msg-box show';
+        }
+      };
+
+      document.getElementById('btnShowSample').onclick = () => {
+        recallFeedback.textContent = `Model: "${sc.recall.sample}" — Say it out loud twice!`;
+        recallFeedback.className = 'msg-box show';
+        speakEnglish(sc.recall.sample, 0.95);
+      };
+    }
+
+    document.querySelectorAll('#modeButtons .chip-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#modeButtons .chip-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeMode = btn.dataset.mode;
+        currentIndex = 0;
+        renderTopicTabs();
+        renderScenario(0);
+      });
+    });
+
+    document.querySelectorAll('#cefrButtons .chip-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#cefrButtons .chip-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCefr = btn.dataset.cefr;
+        currentIndex = 0;
+        renderTopicTabs();
+        renderScenario(0);
+      });
+    });
+
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+    if (contactForm && formStatus) {
+      contactForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const nameInput = document.getElementById('name').value.trim();
+        formStatus.textContent = `Saved for ${nameInput || 'student'}! Ready for practice.`;
+        contactForm.reset();
+        formStatus.className = 'msg-box show';
+      });
+    }
+
+    updateStatsUI();
+    renderTopicTabs();
+    renderScenario(0);
+  </script>
+</body>
+</html>
