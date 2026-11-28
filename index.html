@@ -9,9 +9,24 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
+    :root {
+      --coral: #f97316;
+      --coral-dark: #ea580c;
+      --indigo: #3730a3;
+      --indigo-bright: #4f46e5;
+      --emerald: #16a34a;
+      --emerald-soft: #dcfce7;
+      --bg-page: #fffaf5;
+      --bg-alt: #f8fafc;
+      --card-bg: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+
     * {
       box-sizing: border-box;
     }
@@ -22,27 +37,27 @@
 
     body {
       font-family: 'Inter', Arial, sans-serif;
-      color: #1e293b;
+      color: var(--ink);
       line-height: 1.6;
-      background-color: #ffffff;
+      background-color: var(--bg-page);
       margin: 0;
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    /* Header & Nav */
+    /* Vibrant Top Nav */
     header {
-      background: #2563eb;
+      background: linear-gradient(90deg, var(--coral) 0%, #fb923c 100%);
       color: #ffffff;
-      padding: 18px 0;
+      padding: 16px 0;
       position: sticky;
       top: 0;
       z-index: 50;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 4px 18px rgba(249, 115, 22, 0.22);
     }
 
     .nav {
@@ -57,6 +72,7 @@
       font-size: 1.35rem;
       font-weight: 800;
       letter-spacing: -0.02em;
+      color: #ffffff;
     }
 
     header nav ul {
@@ -71,7 +87,7 @@
     header nav a {
       color: #ffffff;
       text-decoration: none;
-      font-weight: 500;
+      font-weight: 600;
       font-size: 0.95rem;
     }
 
@@ -81,19 +97,20 @@
 
     .btn-nav {
       display: inline-block;
-      background: #ffffff;
-      color: #1e3a8a;
+      background: var(--indigo);
+      color: #ffffff;
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 700;
       padding: 10px 18px;
-      border-radius: 8px;
-      font-size: 0.92rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      box-shadow: 0 3px 10px rgba(55, 48, 163, 0.28);
     }
 
     /* Hero */
     .hero {
       padding: 64px 20px;
-      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+      background: radial-gradient(circle at top right, #ffedd5 0%, #fffaf5 55%, #eef2ff 100%);
     }
 
     .hero-grid {
@@ -105,26 +122,27 @@
 
     .badge {
       display: inline-block;
-      background: #dbeafe;
-      color: #1e3a8a;
-      font-weight: 600;
-      font-size: 0.85rem;
-      padding: 6px 12px;
+      background: var(--emerald-soft);
+      color: #166534;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 6px 14px;
       border-radius: 999px;
       margin-bottom: 16px;
     }
 
     h1 {
-      color: #1e3a8a;
-      font-size: 2.45rem;
-      line-height: 1.15;
+      color: var(--ink);
+      font-size: 2.55rem;
+      line-height: 1.12;
       margin: 0 0 16px;
+      font-weight: 800;
     }
 
     .hero-text p {
       font-size: 1.08rem;
-      color: #475569;
-      margin: 0 0 24px;
+      color: var(--muted);
+      margin: 0 0 26px;
     }
 
     .hero-buttons {
@@ -136,46 +154,49 @@
 
     .btn-primary {
       display: inline-block;
-      background: #2563eb;
+      background: var(--indigo);
       color: #ffffff;
-      padding: 12px 22px;
+      padding: 13px 24px;
       text-decoration: none;
       border: none;
-      border-radius: 8px;
-      font-weight: 600;
+      border-radius: 12px;
+      font-weight: 700;
       font-size: 0.98rem;
       cursor: pointer;
+      box-shadow: 0 6px 16px rgba(55, 48, 163, 0.22);
+      transition: transform 0.12s ease, background-color 0.15s ease;
     }
 
     .btn-primary:hover {
-      background: #1d4ed8;
+      background: var(--indigo-bright);
+      transform: translateY(-1px);
     }
 
     .btn-secondary {
       display: inline-block;
       background: #ffffff;
-      color: #1e3a8a;
-      border: 1.5px solid #2563eb;
+      color: var(--indigo);
+      border: 2px solid var(--indigo);
       padding: 11px 20px;
       text-decoration: none;
-      border-radius: 8px;
-      font-weight: 600;
+      border-radius: 12px;
+      font-weight: 700;
       font-size: 0.98rem;
       cursor: pointer;
     }
 
     .progress-card {
-      background: #ffffff;
-      border: 1px solid #dbeafe;
-      border-radius: 14px;
+      background: var(--card-bg);
+      border: 2px solid #fed7aa;
+      border-radius: 20px;
       padding: 24px;
-      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.08);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
     }
 
     .progress-card h3 {
-      margin: 0 0 8px;
-      color: #1e3a8a;
-      font-size: 1.05rem;
+      margin: 0 0 6px;
+      color: var(--ink);
+      font-size: 1.12rem;
     }
 
     .progress-stats {
@@ -186,8 +207,9 @@
     }
 
     .stat-pill {
-      background: #f1f5f9;
-      border-radius: 10px;
+      background: #fff7ed;
+      border: 1px solid #ffedd5;
+      border-radius: 14px;
       padding: 12px 8px;
       text-align: center;
     }
@@ -195,12 +217,13 @@
     .stat-pill strong {
       display: block;
       font-size: 1.35rem;
-      color: #2563eb;
+      color: var(--coral-dark);
     }
 
     .stat-pill span {
       font-size: 0.78rem;
-      color: #475569;
+      color: var(--muted);
+      font-weight: 600;
     }
 
     /* Sections */
@@ -209,17 +232,18 @@
     }
 
     .section-alt {
-      background-color: #f8fafc;
+      background-color: var(--bg-alt);
     }
 
     .section h2 {
-      color: #1e3a8a;
-      font-size: 1.9rem;
+      color: var(--ink);
+      font-size: 1.95rem;
       margin: 0 0 10px;
+      font-weight: 800;
     }
 
     .section-intro {
-      color: #475569;
+      color: var(--muted);
       max-width: 720px;
       margin: 0 0 28px;
     }
@@ -234,28 +258,29 @@
 
     .topic-btn {
       background: #ffffff;
-      border: 1.5px solid #cbd5e1;
+      border: 2px solid #cbd5e1;
       color: #334155;
-      padding: 10px 16px;
+      padding: 10px 18px;
       border-radius: 999px;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.9rem;
       cursor: pointer;
       transition: all 0.15s ease;
     }
 
     .topic-btn.active {
-      background: #2563eb;
-      border-color: #2563eb;
+      background: var(--indigo);
+      border-color: var(--indigo);
       color: #ffffff;
+      box-shadow: 0 4px 12px rgba(55, 48, 163, 0.22);
     }
 
     .lab-workspace {
       background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 16px;
+      border: 2px solid #e2e8f0;
+      border-radius: 22px;
       padding: 28px;
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
     }
 
     .lab-header {
@@ -264,18 +289,18 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      border-bottom: 1px solid #e2e8f0;
-      padding-bottom: 16px;
-      margin-bottom: 24px;
+      border-bottom: 2px dashed #e2e8f0;
+      padding-bottom: 18px;
+      margin-bottom: 26px;
     }
 
     .level-tag {
-      background: #eff6ff;
-      color: #1d4ed8;
-      font-weight: 700;
+      background: #eef2ff;
+      color: var(--indigo);
+      font-weight: 800;
       font-size: 0.82rem;
-      padding: 4px 10px;
-      border-radius: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
     }
 
     .step-block {
@@ -294,35 +319,78 @@
       font-size: 0.85rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: #2563eb;
-      font-weight: 700;
-      margin: 0 0 12px;
+      color: var(--coral-dark);
+      font-weight: 800;
+      margin: 0 0 14px;
     }
 
     .chunk-list {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
     }
 
     .chunk-item {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 16px;
+      background: #fffaf5;
+      border: 1.5px solid #fed7aa;
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .phrase-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
     }
 
     .chunk-phrase {
       font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink);
+      flex: 1;
+    }
+
+    .btn-translate {
+      background: #eef2ff;
+      color: var(--indigo);
+      border: 1px solid #c7d2fe;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.85rem;
       font-weight: 700;
-      color: #0f172a;
-      margin-bottom: 4px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-translate:hover,
+    .btn-translate.active {
+      background: var(--indigo);
+      color: #ffffff;
+      border-color: var(--indigo);
+    }
+
+    .translation-box {
+      display: none;
+      background: #eef2ff;
+      color: var(--indigo);
+      border-left: 3px solid var(--indigo-bright);
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .translation-box.open {
+      display: block;
     }
 
     .chunk-meaning {
       font-size: 0.88rem;
-      color: #475569;
-      margin-bottom: 10px;
+      color: var(--muted);
+      margin-bottom: 12px;
     }
 
     .audio-bar {
@@ -332,40 +400,49 @@
     }
 
     .btn-audio {
-      background: #eff6ff;
-      color: #1e3a8a;
-      border: 1px solid #bfdbfe;
-      border-radius: 6px;
-      padding: 6px 10px;
+      background: #ffffff;
+      color: var(--indigo);
+      border: 1.5px solid #c7d2fe;
+      border-radius: 10px;
+      padding: 7px 12px;
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
 
     .btn-audio:hover {
-      background: #dbeafe;
+      background: #eef2ff;
     }
 
     /* Roleplay Dialogue */
     .dialogue-box {
-      background: #f1f5f9;
-      border-radius: 12px;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
       padding: 18px;
       margin-bottom: 14px;
     }
 
     .speaker-label {
       font-size: 0.8rem;
-      font-weight: 700;
-      color: #2563eb;
+      font-weight: 800;
+      color: var(--coral-dark);
       margin-bottom: 4px;
+    }
+
+    .dialogue-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
     }
 
     .dialogue-line {
       font-size: 1.08rem;
-      font-weight: 600;
-      color: #0f172a;
+      font-weight: 700;
+      color: var(--ink);
       margin: 0 0 10px;
+      flex: 1;
     }
 
     .options-list {
@@ -378,24 +455,25 @@
       text-align: left;
       background: #ffffff;
       border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 12px 16px;
+      border-radius: 12px;
+      padding: 13px 16px;
       font-size: 0.96rem;
-      color: #1e293b;
+      color: var(--ink);
       cursor: pointer;
       font-family: inherit;
+      font-weight: 500;
     }
 
     .option-btn:hover {
-      border-color: #2563eb;
+      border-color: var(--indigo);
       background: #f8fafc;
     }
 
     .option-btn.correct {
-      border-color: #16a34a;
-      background: #f0fdf4;
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
       color: #14532d;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .option-btn.wrong {
@@ -407,27 +485,28 @@
     .feedback-box {
       margin-top: 12px;
       padding: 12px 14px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 0.92rem;
       display: none;
     }
 
     .feedback-box.show {
       display: block;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      color: #1e3a8a;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      color: var(--indigo);
+      font-weight: 600;
     }
 
     /* Active Recall Builder */
     .recall-prompt {
       background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-radius: 10px;
+      border: 1.5px solid #fde68a;
+      border-radius: 12px;
       padding: 14px 16px;
       margin-bottom: 12px;
       color: #92400e;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .recall-input-row {
@@ -439,9 +518,9 @@
     .recall-input {
       flex: 1;
       min-width: 240px;
-      padding: 11px 14px;
+      padding: 12px 14px;
       border: 1.5px solid #cbd5e1;
-      border-radius: 8px;
+      border-radius: 12px;
       font-size: 0.98rem;
       font-family: inherit;
     }
@@ -455,28 +534,29 @@
 
     .card {
       background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 18px;
       padding: 22px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.03);
     }
 
     .card h3 {
-      color: #0f172a;
+      color: var(--ink);
       margin: 0 0 8px;
       font-size: 1.1rem;
     }
 
     .card p {
-      color: #475569;
+      color: var(--muted);
       margin: 0;
       font-size: 0.95rem;
     }
 
     /* Contact */
     .contact-box {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      border-radius: 12px;
+      background: #ffffff;
+      border: 2px solid #fed7aa;
+      border-radius: 20px;
       padding: 28px;
       max-width: 640px;
     }
@@ -487,7 +567,7 @@
 
     .form-group label {
       display: block;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.9rem;
       margin-bottom: 6px;
     }
@@ -495,9 +575,9 @@
     .form-group input,
     .form-group select {
       width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
+      padding: 11px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
       font-family: inherit;
       font-size: 0.95rem;
       background: #ffffff;
@@ -505,15 +585,15 @@
 
     .form-status {
       margin-top: 12px;
-      font-weight: 600;
-      color: #1e3a8a;
+      font-weight: 700;
+      color: var(--indigo);
     }
 
     footer {
-      background: #0f172a;
+      background: var(--ink);
       color: #cbd5e1;
       text-align: center;
-      padding: 24px 20px;
+      padding: 26px 20px;
       font-size: 0.9rem;
     }
 
@@ -522,7 +602,7 @@
         grid-template-columns: 1fr;
       }
       h1 {
-        font-size: 1.95rem;
+        font-size: 2rem;
       }
     }
   </style>
@@ -549,13 +629,13 @@
 <section class="hero">
   <div class="container hero-grid">
     <div class="hero-text">
-      <span class="badge">Communicative Method • A2 → B2</span>
+      <span class="badge">Active • Communicative Method A2 → B2</span>
 
       <h1>Learn English Through Real Speaking &amp; Listening</h1>
 
       <p>
         Inspired by top global language frameworks (Cambridge, Lexical Approach &amp; Shadowing).
-        Stop memorizing isolated grammar rules—train with real conversational chunks, native audio, and guided roleplays.
+        Train with real conversational chunks, native audio, toggleable translations, and guided roleplays.
       </p>
 
       <div class="hero-buttons">
@@ -567,7 +647,7 @@
     <div class="progress-card">
       <h3>Your Daily Fluency Tracker</h3>
       <p style="margin:0; font-size:0.9rem; color:#475569;">
-        Progress saved automatically in your browser. Complete scenarios to build automatic recall.
+        Progress saved automatically in your browser. Click 🌐 beside any phrase to check translation.
       </p>
       <div class="progress-stats">
         <div class="stat-pill">
@@ -592,7 +672,7 @@
   <div class="container">
     <h2>Interactive Conversation Lab</h2>
     <p class="section-intro">
-      Choose a real-life scenario below. Listen to natural phrases, shadow the pronunciation out loud, respond in a simulated dialogue, and test your active recall.
+      Choose a scenario below. Listen to natural chunks, click 🌐 to toggle the Portuguese translation, repeat out loud, and complete the roleplay &amp; recall steps.
     </p>
 
     <div class="lab-controls" id="topicButtons"></div>
@@ -601,23 +681,27 @@
       <div class="lab-header">
         <div>
           <span class="level-tag" id="labLevel">Level B1</span>
-          <h3 id="labTitle" style="margin:6px 0 0; font-size:1.3rem; color:#0f172a;">Loading scenario...</h3>
+          <h3 id="labTitle" style="margin:8px 0 0; font-size:1.35rem; color:#0f172a;">Loading scenario...</h3>
         </div>
         <button type="button" class="btn-audio" id="btnPlayAll">🔊 Listen to All Chunks</button>
       </div>
 
       <!-- Step 1: Lexical Chunks & Shadowing -->
       <div class="step-block">
-        <div class="step-title">Step 1 • High-Frequency Chunks &amp; Shadowing (Listen &amp; Repeat Out Loud)</div>
+        <div class="step-title">Step 1 • High-Frequency Chunks &amp; Shadowing</div>
         <div class="chunk-list" id="chunkList"></div>
       </div>
 
       <!-- Step 2: Roleplay Simulator -->
       <div class="step-block">
-        <div class="step-title">Step 2 • Real-Time Roleplay (Choose the Most Natural Response)</div>
+        <div class="step-title">Step 2 • Real-Time Roleplay</div>
         <div class="dialogue-box">
           <div class="speaker-label" id="roleplaySpeaker">Partner says:</div>
-          <p class="dialogue-line" id="roleplayPrompt"></p>
+          <div class="dialogue-top">
+            <p class="dialogue-line" id="roleplayPrompt"></p>
+            <button type="button" class="btn-translate" id="btnTogglePromptTr" title="Show/Hide Translation" aria-label="Show or hide translation">🌐</button>
+          </div>
+          <div class="translation-box" id="roleplayPromptTr"></div>
           <button type="button" class="btn-audio" id="btnPlayRoleplay">🔊 Hear Partner</button>
         </div>
         <div class="options-list" id="roleplayOptions"></div>
@@ -626,7 +710,7 @@
 
       <!-- Step 3: Active Recall -->
       <div class="step-block">
-        <div class="step-title">Step 3 • Active Recall (Speak &amp; Type Without Translating Word-for-Word)</div>
+        <div class="step-title">Step 3 • Active Recall</div>
         <div class="recall-prompt" id="recallSituation"></div>
         <div class="recall-input-row">
           <input type="text" id="recallInput" class="recall-input" placeholder="Type your response in English...">
@@ -650,7 +734,7 @@
     <div class="grid">
       <div class="card">
         <h3>1. Lexical Chunks, Not Word Lists</h3>
-        <p>Native speakers think in ready-made blocks like <em>"Would you mind if..."</em> or <em>"I'm running a bit behind"</em>. Learning chunks cuts hesitation in half.</p>
+        <p>Native speakers think in ready-made blocks like <em>"Count me in"</em> or <em>"On track to wrap up"</em>. Learning chunks cuts hesitation in half.</p>
       </div>
       <div class="card">
         <h3>2. Shadowing Technique</h3>
@@ -721,201 +805,4 @@
           <label for="level">Current Level</label>
           <select id="level" name="level">
             <option value="A2">A2 - Pre-Intermediate (I understand basics, freeze when speaking)</option>
-            <option value="B1">B1 - Intermediate (I can communicate, want more fluency)</option>
-            <option value="B2">B2 - Upper-Intermediate (I want natural phrasing &amp; speed)</option>
-          </select>
-        </div>
-
-        <button type="submit" class="btn-primary">Request Free Session</button>
-        <p id="formStatus" class="form-status" aria-live="polite"></p>
-      </form>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="container">
-    Person English Class — Communicative Speaking &amp; Listening Lab
-  </div>
-</footer>
-
-<script src="js/lessons.js"></script>
-<script src="js/script.js"></script>
-<script>
-  const scenarios = typeof LESSONS_DATA !== 'undefined' ? LESSONS_DATA : [];
-
-  // State & LocalStorage Persistence
-  const STORAGE_KEY = 'person_english_progress_v1';
-  let progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"completed":[],"score":0,"listens":0}');
-  let currentIndex = 0;
-
-  function saveProgress() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
-    updateStatsUI();
-  }
-
-  function updateStatsUI() {
-    document.getElementById('statCompleted').textContent = `${progress.completed.length}/${scenarios.length}`;
-    document.getElementById('statScore').textContent = progress.score;
-    document.getElementById('statListens').textContent = progress.listens;
-  }
-
-  // Speech Synthesis (Native Browser Audio)
-  function speakEnglish(text, rate = 1.0) {
-    if (!('speechSynthesis' in window)) {
-      alert('Your browser does not support built-in audio playback.');
-      return;
-    }
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'en-US';
-    utterance.rate = rate;
-    window.speechSynthesis.speak(utterance);
-
-    progress.listens += 1;
-    saveProgress();
-  }
-
-  function markScenarioComplete(scenarioId, points) {
-    if (!progress.completed.includes(scenarioId)) {
-      progress.completed.push(scenarioId);
-      progress.score += points;
-      saveProgress();
-      renderTopicTabs();
-    }
-  }
-
-  function renderTopicTabs() {
-    const container = document.getElementById('topicButtons');
-    container.innerHTML = '';
-    scenarios.forEach((sc, idx) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      const isDone = progress.completed.includes(sc.id);
-      btn.className = 'topic-btn' + (idx === currentIndex ? ' active' : '');
-      btn.textContent = (isDone ? '✓ ' : '') + sc.tab;
-      btn.addEventListener('click', () => {
-        currentIndex = idx;
-        renderTopicTabs();
-        renderScenario(idx);
-      });
-      container.appendChild(btn);
-    });
-  }
-
-  function renderScenario(idx) {
-    if (!scenarios.length) return;
-    const sc = scenarios[idx];
-    document.getElementById('labLevel').textContent = sc.level;
-    document.getElementById('labTitle').textContent = sc.title;
-
-    // Step 1: Chunks
-    const chunkList = document.getElementById('chunkList');
-    chunkList.innerHTML = '';
-    sc.chunks.forEach(chunk => {
-      const div = document.createElement('div');
-      div.className = 'chunk-item';
-      div.innerHTML = `
-        <div class="chunk-phrase">"${chunk.phrase}"</div>
-        <div class="chunk-meaning">${chunk.meaning}</div>
-        <div class="audio-bar">
-          <button type="button" class="btn-audio" data-rate="1">🔊 Normal (1.0x)</button>
-          <button type="button" class="btn-audio" data-rate="0.75">🐢 Slow (0.75x)</button>
-        </div>
-      `;
-      div.querySelectorAll('.btn-audio').forEach(btn => {
-        btn.addEventListener('click', () => {
-          speakEnglish(chunk.phrase, parseFloat(btn.dataset.rate));
-        });
-      });
-      chunkList.appendChild(div);
-    });
-
-    document.getElementById('btnPlayAll').onclick = () => {
-      const combined = sc.chunks.map(c => c.phrase).join(' ... ');
-      speakEnglish(combined, 0.95);
-    };
-
-    // Step 2: Roleplay
-    document.getElementById('roleplaySpeaker').textContent = sc.roleplay.speaker;
-    document.getElementById('roleplayPrompt').textContent = `"${sc.roleplay.prompt}"`;
-    document.getElementById('btnPlayRoleplay').onclick = () => speakEnglish(sc.roleplay.prompt, 1.0);
-
-    const optionsList = document.getElementById('roleplayOptions');
-    const feedbackBox = document.getElementById('roleplayFeedback');
-    optionsList.innerHTML = '';
-    feedbackBox.className = 'feedback-box';
-    feedbackBox.textContent = '';
-
-    sc.roleplay.options.forEach(opt => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'option-btn';
-      btn.textContent = opt.text;
-      btn.addEventListener('click', () => {
-        optionsList.querySelectorAll('.option-btn').forEach(b => b.classList.remove('correct', 'wrong'));
-        btn.classList.add(opt.correct ? 'correct' : 'wrong');
-        feedbackBox.textContent = opt.feedback;
-        feedbackBox.className = 'feedback-box show';
-        if (opt.correct) {
-          speakEnglish(opt.text, 1.0);
-          progress.score += 10;
-          saveProgress();
-        }
-      });
-      optionsList.appendChild(btn);
-    });
-
-    // Step 3: Active Recall
-    document.getElementById('recallSituation').textContent = sc.recall.situation;
-    const recallInput = document.getElementById('recallInput');
-    const recallFeedback = document.getElementById('recallFeedback');
-    recallInput.value = '';
-    recallFeedback.className = 'feedback-box';
-    recallFeedback.textContent = '';
-
-    document.getElementById('btnCheckRecall').onclick = () => {
-      const answer = recallInput.value.trim().toLowerCase();
-      if (!answer) {
-        recallFeedback.textContent = 'Type your response in English first, then click Check Answer.';
-        recallFeedback.className = 'feedback-box show';
-        return;
-      }
-      const matched = sc.recall.keywords.some(kw => answer.includes(kw));
-      if (matched) {
-        recallFeedback.textContent = `Great job! Natural phrasing. Model answer: "${sc.recall.sample}" (+20 pts)`;
-        recallFeedback.className = 'feedback-box show';
-        speakEnglish(sc.recall.sample, 1.0);
-        markScenarioComplete(sc.id, 20);
-      } else {
-        recallFeedback.textContent = `Good effort! Try using one of the key chunks from Step 1. Model answer: "${sc.recall.sample}"`;
-        recallFeedback.className = 'feedback-box show';
-      }
-    };
-
-    document.getElementById('btnShowSample').onclick = () => {
-      recallFeedback.textContent = `Model answer: "${sc.recall.sample}" — Say it out loud twice!`;
-      recallFeedback.className = 'feedback-box show';
-      speakEnglish(sc.recall.sample, 0.95);
-    };
-  }
-
-  // Contact Form Handler
-  const contactForm = document.getElementById('contactForm');
-  const formStatus = document.getElementById('formStatus');
-  if (contactForm && formStatus) {
-    contactForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      const nameInput = document.getElementById('name').value.trim();
-      formStatus.textContent = `Thanks, ${nameInput || 'friend'}! Your study plan request has been recorded.`;
-      contactForm.reset();
-    });
-  }
-
-  // Initialize App
-  updateStatsUI();
-  renderTopicTabs();
-  renderScenario(0);
-</script>
-</body>
-</html>
+    
