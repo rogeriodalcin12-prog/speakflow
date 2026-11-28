@@ -3,28 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Person English Class — Interactive Conversation Lab</title>
+  <title>Person English Class — Speaking &amp; Listening Studio</title>
 
   <link rel="stylesheet" href="css/style.css">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --coral: #f97316;
-      --coral-dark: #ea580c;
-      --indigo: #3730a3;
-      --indigo-bright: #4f46e5;
-      --emerald: #16a34a;
-      --emerald-soft: #dcfce7;
-      --bg-page: #fffaf5;
-      --bg-alt: #f8fafc;
-      --card-bg: #ffffff;
-      --ink: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
+      --bg-canvas: #fff7ed;
+      --surface: #ffffff;
+      --surface-soft: #fef3c7;
+      --accent-orange: #ea580c;
+      --accent-coral: #f97316;
+      --accent-indigo: #4338ca;
+      --accent-indigo-soft: #eef2ff;
+      --accent-green: #15803d;
+      --accent-green-soft: #dcfce7;
+      --text-main: #18181b;
+      --text-sub: #52525b;
+      --line: #fed7aa;
     }
 
     * {
@@ -36,773 +36,752 @@
     }
 
     body {
-      font-family: 'Inter', Arial, sans-serif;
-      color: var(--ink);
-      line-height: 1.6;
-      background-color: var(--bg-page);
       margin: 0;
+      font-family: 'Plus Jakarta Sans', 'Inter', Arial, sans-serif;
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      line-height: 1.55;
     }
 
-    .container {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Vibrant Top Nav */
-    header {
-      background: linear-gradient(90deg, var(--coral) 0%, #fb923c 100%);
-      color: #ffffff;
-      padding: 16px 0;
+    /* Topbar compacta e moderna */
+    .topbar {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
       position: sticky;
       top: 0;
-      z-index: 50;
-      box-shadow: 0 4px 18px rgba(249, 115, 22, 0.22);
+      z-index: 40;
     }
 
-    .nav {
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 16px;
-    }
-
-    .logo {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #ffffff;
-    }
-
-    header nav ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
       flex-wrap: wrap;
-      gap: 20px;
     }
 
-    header nav a {
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-
-    header nav a:hover {
-      text-decoration: underline;
-    }
-
-    .btn-nav {
-      display: inline-block;
-      background: var(--indigo);
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 700;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      box-shadow: 0 3px 10px rgba(55, 48, 163, 0.28);
-    }
-
-    /* Hero */
-    .hero {
-      padding: 64px 20px;
-      background: radial-gradient(circle at top right, #ffedd5 0%, #fffaf5 55%, #eef2ff 100%);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 32px;
+    .brand-group {
+      display: flex;
       align-items: center;
-    }
-
-    .badge {
-      display: inline-block;
-      background: var(--emerald-soft);
-      color: #166534;
-      font-weight: 700;
-      font-size: 0.84rem;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-    }
-
-    h1 {
-      color: var(--ink);
-      font-size: 2.55rem;
-      line-height: 1.12;
-      margin: 0 0 16px;
-      font-weight: 800;
-    }
-
-    .hero-text p {
-      font-size: 1.08rem;
-      color: var(--muted);
-      margin: 0 0 26px;
-    }
-
-    .hero-buttons {
-      display: flex;
-      flex-wrap: wrap;
       gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.03em;
+    }
+
+    .brand-pill {
+      background: var(--accent-indigo-soft);
+      color: var(--accent-indigo);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .quick-nav {
+      display: flex;
       align-items: center;
+      gap: 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
     }
 
-    .btn-primary {
-      display: inline-block;
-      background: var(--indigo);
-      color: #ffffff;
-      padding: 13px 24px;
+    .quick-nav a {
+      color: var(--text-sub);
       text-decoration: none;
-      border: none;
-      border-radius: 12px;
+    }
+
+    .quick-nav a:hover {
+      color: var(--accent-orange);
+    }
+
+    .pill-cta {
+      background: linear-gradient(135deg, var(--accent-coral), var(--accent-orange));
+      color: #ffffff !important;
+      padding: 8px 16px;
+      border-radius: 999px;
       font-weight: 700;
-      font-size: 0.98rem;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(55, 48, 163, 0.22);
-      transition: transform 0.12s ease, background-color 0.15s ease;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
     }
 
-    .btn-primary:hover {
-      background: var(--indigo-bright);
-      transform: translateY(-1px);
+    /* Main Studio Layout (2 colunas no desktop) */
+    .studio-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+      align-items: start;
     }
 
-    .btn-secondary {
-      display: inline-block;
-      background: #ffffff;
-      color: var(--indigo);
-      border: 2px solid var(--indigo);
-      padding: 11px 20px;
-      text-decoration: none;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.98rem;
-      cursor: pointer;
+    /* Sidebar esquerda: Resumo + Seletor de Lições */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: sticky;
+      top: 78px;
     }
 
-    .progress-card {
-      background: var(--card-bg);
-      border: 2px solid #fed7aa;
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+    .hero-mini {
+      background: linear-gradient(145deg, #fffedd 0%, #ffedd5 100%);
+      border: 1.5px solid var(--line);
+      border-radius: 24px;
+      padding: 22px;
     }
 
-    .progress-card h3 {
-      margin: 0 0 6px;
-      color: var(--ink);
-      font-size: 1.12rem;
+    .hero-mini h1 {
+      margin: 0 0 8px;
+      font-size: 1.55rem;
+      line-height: 1.18;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text-main);
     }
 
-    .progress-stats {
+    .hero-mini p {
+      margin: 0 0 16px;
+      font-size: 0.92rem;
+      color: var(--text-sub);
+    }
+
+    .metrics-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 16px;
+      gap: 8px;
     }
 
-    .stat-pill {
-      background: #fff7ed;
-      border: 1px solid #ffedd5;
+    .metric-box {
+      background: #ffffff;
       border-radius: 14px;
-      padding: 12px 8px;
+      padding: 10px 6px;
       text-align: center;
+      border: 1px solid #ffedd5;
     }
 
-    .stat-pill strong {
+    .metric-box strong {
       display: block;
-      font-size: 1.35rem;
-      color: var(--coral-dark);
-    }
-
-    .stat-pill span {
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    /* Sections */
-    .section {
-      padding: 68px 20px;
-    }
-
-    .section-alt {
-      background-color: var(--bg-alt);
-    }
-
-    .section h2 {
-      color: var(--ink);
-      font-size: 1.95rem;
-      margin: 0 0 10px;
+      font-size: 1.15rem;
       font-weight: 800;
+      color: var(--accent-orange);
     }
 
-    .section-intro {
-      color: var(--muted);
-      max-width: 720px;
-      margin: 0 0 28px;
+    .metric-box span {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-sub);
     }
 
-    /* Interactive Lab */
-    .lab-controls {
+    .lesson-switcher {
+      background: var(--surface);
+      border: 1.5px solid #e4e4e7;
+      border-radius: 24px;
+      padding: 18px;
+    }
+
+    .switcher-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+    }
+
+    .topic-stack {
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 24px;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .topic-btn {
-      background: #ffffff;
-      border: 2px solid #cbd5e1;
-      color: #334155;
-      padding: 10px 18px;
-      border-radius: 999px;
+      width: 100%;
+      text-align: left;
+      background: #fafafa;
+      border: 1.5px solid #e4e4e7;
+      color: var(--text-main);
+      padding: 12px 14px;
+      border-radius: 14px;
       font-weight: 700;
       font-size: 0.9rem;
       cursor: pointer;
       transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .topic-btn:hover {
+      border-color: var(--accent-coral);
+      background: #fff7ed;
     }
 
     .topic-btn.active {
-      background: var(--indigo);
-      border-color: var(--indigo);
+      background: var(--accent-indigo);
+      border-color: var(--accent-indigo);
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(55, 48, 163, 0.22);
+      box-shadow: 0 6px 16px rgba(67, 56, 202, 0.22);
     }
 
-    .lab-workspace {
-      background: #ffffff;
-      border: 2px solid #e2e8f0;
-      border-radius: 22px;
+    /* Bancada principal à direita */
+    .stage-panel {
+      background: var(--surface);
+      border: 1.5px solid #e4e4e7;
+      border-radius: 28px;
       padding: 28px;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 12px 32px rgba(24, 24, 27, 0.04);
     }
 
-    .lab-header {
+    .stage-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
+      gap: 16px;
       flex-wrap: wrap;
-      gap: 12px;
-      border-bottom: 2px dashed #e2e8f0;
-      padding-bottom: 18px;
-      margin-bottom: 26px;
+      padding-bottom: 20px;
+      border-bottom: 1.5px dashed #e4e4e7;
+      margin-bottom: 24px;
     }
 
-    .level-tag {
-      background: #eef2ff;
-      color: var(--indigo);
+    .level-chip {
+      display: inline-block;
+      background: var(--accent-green-soft);
+      color: var(--accent-green);
+      font-size: 0.78rem;
       font-weight: 800;
-      font-size: 0.82rem;
-      padding: 5px 12px;
+      padding: 4px 12px;
       border-radius: 999px;
+      margin-bottom: 8px;
     }
 
-    .step-block {
+    .stage-top h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .module-block {
       margin-bottom: 28px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid #f1f5f9;
     }
 
-    .step-block:last-child {
+    .module-block:last-child {
       margin-bottom: 0;
-      padding-bottom: 0;
-      border-bottom: none;
     }
 
-    .step-title {
-      font-size: 0.85rem;
+    .module-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: var(--coral-dark);
-      font-weight: 800;
-      margin: 0 0 14px;
+      color: var(--accent-orange);
+      margin-bottom: 12px;
     }
 
-    .chunk-list {
+    /* Chunks em cards horizontais limpos */
+    .chunks-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
     }
 
-    .chunk-item {
+    .chunk-card {
       background: #fffaf5;
       border: 1.5px solid #fed7aa;
-      border-radius: 16px;
-      padding: 18px;
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    .phrase-row {
+    .phrase-line {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 6px;
+      gap: 8px;
     }
 
-    .chunk-phrase {
-      font-size: 1.05rem;
+    .phrase-en {
       font-weight: 800;
-      color: var(--ink);
-      flex: 1;
+      font-size: 1rem;
+      color: var(--text-main);
     }
 
-    .btn-translate {
-      background: #eef2ff;
-      color: var(--indigo);
+    .btn-globe {
+      background: var(--accent-indigo-soft);
+      color: var(--accent-indigo);
       border: 1px solid #c7d2fe;
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 4px 8px;
       font-size: 0.85rem;
-      font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
     }
 
-    .btn-translate:hover,
-    .btn-translate.active {
-      background: var(--indigo);
+    .btn-globe.active {
+      background: var(--accent-indigo);
       color: #ffffff;
-      border-color: var(--indigo);
     }
 
-    .translation-box {
+    .tr-drawer {
       display: none;
-      background: #eef2ff;
-      color: var(--indigo);
-      border-left: 3px solid var(--indigo-bright);
-      padding: 7px 10px;
-      border-radius: 6px;
-      font-size: 0.9rem;
+      background: var(--accent-indigo-soft);
+      color: var(--accent-indigo);
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.88rem;
       font-weight: 600;
-      margin-bottom: 8px;
     }
 
-    .translation-box.open {
+    .tr-drawer.open {
       display: block;
     }
 
-    .chunk-meaning {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 12px;
+    .chunk-note {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      margin: 0;
     }
 
-    .audio-bar {
+    .audio-row {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .btn-audio {
+    .btn-sound {
       background: #ffffff;
-      color: var(--indigo);
-      border: 1.5px solid #c7d2fe;
+      border: 1.5px solid #e4e4e7;
+      color: var(--text-main);
       border-radius: 10px;
-      padding: 7px 12px;
-      font-size: 0.82rem;
+      padding: 6px 11px;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .btn-audio:hover {
-      background: #eef2ff;
+    .btn-sound:hover {
+      border-color: var(--accent-indigo);
+      color: var(--accent-indigo);
     }
 
-    /* Roleplay Dialogue */
-    .dialogue-box {
+    /* Roleplay Card */
+    .roleplay-card {
       background: #f8fafc;
       border: 1.5px solid #e2e8f0;
-      border-radius: 16px;
+      border-radius: 20px;
       padding: 18px;
-      margin-bottom: 14px;
     }
 
-    .speaker-label {
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--coral-dark);
-      margin-bottom: 4px;
-    }
-
-    .dialogue-top {
+    .partner-row {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
+      margin-bottom: 12px;
     }
 
-    .dialogue-line {
-      font-size: 1.08rem;
+    .partner-quote {
+      margin: 4px 0 8px;
+      font-size: 1.05rem;
       font-weight: 700;
-      color: var(--ink);
-      margin: 0 0 10px;
-      flex: 1;
+      color: var(--text-main);
     }
 
-    .options-list {
+    .choices-col {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .option-btn {
+    .choice-btn {
       text-align: left;
       background: #ffffff;
       border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 13px 16px;
-      font-size: 0.96rem;
-      color: var(--ink);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--text-main);
       cursor: pointer;
       font-family: inherit;
-      font-weight: 500;
     }
 
-    .option-btn:hover {
-      border-color: var(--indigo);
-      background: #f8fafc;
+    .choice-btn:hover {
+      border-color: var(--accent-indigo);
     }
 
-    .option-btn.correct {
-      border-color: var(--emerald);
-      background: var(--emerald-soft);
+    .choice-btn.ok {
+      border-color: var(--accent-green);
+      background: var(--accent-green-soft);
       color: #14532d;
       font-weight: 700;
     }
 
-    .option-btn.wrong {
+    .choice-btn.no {
       border-color: #dc2626;
       background: #fef2f2;
       color: #7f1d1d;
     }
 
-    .feedback-box {
+    .msg-box {
+      display: none;
       margin-top: 12px;
       padding: 12px 14px;
-      border-radius: 10px;
-      font-size: 0.92rem;
-      display: none;
-    }
-
-    .feedback-box.show {
-      display: block;
-      background: #eef2ff;
-      border: 1px solid #c7d2fe;
-      color: var(--indigo);
+      border-radius: 12px;
+      background: var(--accent-indigo-soft);
+      color: var(--accent-indigo);
+      font-size: 0.9rem;
       font-weight: 600;
     }
 
-    /* Active Recall Builder */
-    .recall-prompt {
+    .msg-box.show {
+      display: block;
+    }
+
+    /* Recall Box */
+    .recall-card {
       background: #fffbeb;
       border: 1.5px solid #fde68a;
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
-      color: #92400e;
-      font-weight: 600;
-    }
-
-    .recall-input-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .recall-input {
-      flex: 1;
-      min-width: 240px;
-      padding: 12px 14px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      font-size: 0.98rem;
-      font-family: inherit;
-    }
-
-    /* Cards Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 20px;
-    }
-
-    .card {
-      background: #ffffff;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.03);
-    }
-
-    .card h3 {
-      color: var(--ink);
-      margin: 0 0 8px;
-      font-size: 1.1rem;
-    }
-
-    .card p {
-      color: var(--muted);
-      margin: 0;
-      font-size: 0.95rem;
-    }
-
-    /* Contact */
-    .contact-box {
-      background: #ffffff;
-      border: 2px solid #fed7aa;
       border-radius: 20px;
-      padding: 28px;
-      max-width: 640px;
+      padding: 18px;
     }
 
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-group label {
-      display: block;
-      font-weight: 700;
-      font-size: 0.9rem;
-      margin-bottom: 6px;
-    }
-
-    .form-group input,
-    .form-group select {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      font-family: inherit;
+    .recall-text {
+      margin: 0 0 12px;
+      font-weight: 600;
+      color: #78350f;
       font-size: 0.95rem;
-      background: #ffffff;
     }
 
-    .form-status {
-      margin-top: 12px;
+    .recall-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .recall-field {
+      flex: 1;
+      min-width: 220px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #fcd34d;
+      background: #ffffff;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    .btn-indigo {
+      background: var(--accent-indigo);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 18px;
       font-weight: 700;
-      color: var(--indigo);
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--accent-indigo);
+      border: 1.5px solid var(--accent-indigo);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    /* Seção inferior compacta (Método, Trilha e Contato) */
+    .lower-band {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px 64px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1.5px solid #e4e4e7;
+      border-radius: 24px;
+      padding: 24px;
+    }
+
+    .info-card h3 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .mini-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text-sub);
+      font-size: 0.92rem;
+    }
+
+    .mini-list li {
+      margin-bottom: 8px;
+    }
+
+    .field-row {
+      margin-bottom: 12px;
+    }
+
+    .field-row label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .field-row input,
+    .field-row select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #d4d4d8;
+      font-family: inherit;
+      font-size: 0.92rem;
     }
 
     footer {
-      background: var(--ink);
-      color: #cbd5e1;
+      background: #18181b;
+      color: #a1a1aa;
       text-align: center;
-      padding: 26px 20px;
-      font-size: 0.9rem;
+      padding: 22px;
+      font-size: 0.88rem;
     }
 
-    @media (max-width: 820px) {
-      .hero-grid {
+    @media (max-width: 960px) {
+      .studio-wrap {
         grid-template-columns: 1fr;
       }
-      h1 {
-        font-size: 2rem;
+      .sidebar {
+        position: static;
+      }
+      .lower-band {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
 
-<header>
-  <div class="container nav">
-    <div class="logo">Person English Class</div>
-
-    <nav>
-      <ul>
-        <li><a href="#practice">Practice Lab</a></li>
-        <li><a href="#method">Method</a></li>
-        <li><a href="#modules">Modules</a></li>
-        <li><a href="#contact">Free Lesson</a></li>
-      </ul>
-    </nav>
-
-    <a class="btn-nav" href="#practice">Start Speaking</a>
-  </div>
-</header>
-
-<section class="hero">
-  <div class="container hero-grid">
-    <div class="hero-text">
-      <span class="badge">Active • Communicative Method A2 → B2</span>
-
-      <h1>Learn English Through Real Speaking &amp; Listening</h1>
-
-      <p>
-        Inspired by top global language frameworks (Cambridge, Lexical Approach &amp; Shadowing).
-        Train with real conversational chunks, native audio, toggleable translations, and guided roleplays.
-      </p>
-
-      <div class="hero-buttons">
-        <a href="#practice" class="btn-primary">Practice Now (Free)</a>
-        <a href="#method" class="btn-secondary">How It Works</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <span class="brand-name">Person English Class</span>
+        <span class="brand-pill">A2 → B2 • Speaking Lab</span>
       </div>
+
+      <nav class="quick-nav">
+        <a href="#studio">Practice</a>
+        <a href="#method-track">Method</a>
+        <a href="#contact-card" class="pill-cta">Free Session</a>
+      </nav>
     </div>
+  </header>
 
-    <div class="progress-card">
-      <h3>Your Daily Fluency Tracker</h3>
-      <p style="margin:0; font-size:0.9rem; color:#475569;">
-        Progress saved automatically in your browser. Click 🌐 beside any phrase to check translation.
-      </p>
-      <div class="progress-stats">
-        <div class="stat-pill">
-          <strong id="statCompleted">0/0</strong>
-          <span>Scenarios</span>
-        </div>
-        <div class="stat-pill">
-          <strong id="statScore">0</strong>
-          <span>Points</span>
-        </div>
-        <div class="stat-pill">
-          <strong id="statListens">0</strong>
-          <span>Audio Plays</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+  <main id="studio" class="studio-wrap">
+    <!-- Coluna esquerda: Progresso + Seletor de cenários -->
+    <aside class="sidebar">
+      <section class="hero-mini">
+        <h1>Speak naturally in real scenarios</h1>
+        <p>Listen, shadow out loud, toggle 🌐 translations only when needed, and practice active responses.</p>
 
-<!-- INTERACTIVE CONVERSATION LAB -->
-<section id="practice" class="section">
-  <div class="container">
-    <h2>Interactive Conversation Lab</h2>
-    <p class="section-intro">
-      Choose a scenario below. Listen to natural chunks, click 🌐 to toggle the Portuguese translation, repeat out loud, and complete the roleplay &amp; recall steps.
-    </p>
-
-    <div class="lab-controls" id="topicButtons"></div>
-
-    <div class="lab-workspace" id="labWorkspace">
-      <div class="lab-header">
-        <div>
-          <span class="level-tag" id="labLevel">Level B1</span>
-          <h3 id="labTitle" style="margin:8px 0 0; font-size:1.35rem; color:#0f172a;">Loading scenario...</h3>
-        </div>
-        <button type="button" class="btn-audio" id="btnPlayAll">🔊 Listen to All Chunks</button>
-      </div>
-
-      <!-- Step 1: Lexical Chunks & Shadowing -->
-      <div class="step-block">
-        <div class="step-title">Step 1 • High-Frequency Chunks &amp; Shadowing</div>
-        <div class="chunk-list" id="chunkList"></div>
-      </div>
-
-      <!-- Step 2: Roleplay Simulator -->
-      <div class="step-block">
-        <div class="step-title">Step 2 • Real-Time Roleplay</div>
-        <div class="dialogue-box">
-          <div class="speaker-label" id="roleplaySpeaker">Partner says:</div>
-          <div class="dialogue-top">
-            <p class="dialogue-line" id="roleplayPrompt"></p>
-            <button type="button" class="btn-translate" id="btnTogglePromptTr" title="Show/Hide Translation" aria-label="Show or hide translation">🌐</button>
+        <div class="metrics-row">
+          <div class="metric-box">
+            <strong id="statCompleted">0/0</strong>
+            <span>Done</span>
           </div>
-          <div class="translation-box" id="roleplayPromptTr"></div>
-          <button type="button" class="btn-audio" id="btnPlayRoleplay">🔊 Hear Partner</button>
+          <div class="metric-box">
+            <strong id="statScore">0</strong>
+            <span>Points</span>
+          </div>
+          <div class="metric-box">
+            <strong id="statListens">0</strong>
+            <span>Audio</span>
+          </div>
         </div>
-        <div class="options-list" id="roleplayOptions"></div>
-        <div class="feedback-box" id="roleplayFeedback"></div>
-      </div>
+      </section>
 
-      <!-- Step 3: Active Recall -->
-      <div class="step-block">
-        <div class="step-title">Step 3 • Active Recall</div>
-        <div class="recall-prompt" id="recallSituation"></div>
-        <div class="recall-input-row">
-          <input type="text" id="recallInput" class="recall-input" placeholder="Type your response in English...">
-          <button type="button" class="btn-primary" id="btnCheckRecall">Check Answer</button>
-          <button type="button" class="btn-secondary" id="btnShowSample">Show Model Answer</button>
+      <section class="lesson-switcher">
+        <div class="switcher-label">Scenarios</div>
+        <div class="topic-stack" id="topicButtons"></div>
+      </section>
+    </aside>
+
+    <!-- Coluna direita: Bancada ativa -->
+    <section class="stage-panel" id="labWorkspace">
+      <div class="stage-top">
+        <div>
+          <span class="level-chip" id="labLevel">Level A2</span>
+          <h2 id="labTitle">Loading scenario...</h2>
         </div>
-        <div class="feedback-box" id="recallFeedback"></div>
+        <button type="button" class="btn-sound" id="btnPlayAll">🔊 Play All Chunks</button>
       </div>
+
+      <div class="module-block">
+        <div class="module-head">01 • Chunks &amp; Shadowing</div>
+        <div class="chunks-grid" id="chunkList"></div>
+      </div>
+
+      <div class="module-block">
+        <div class="module-head">02 • Interactive Roleplay</div>
+        <div class="roleplay-card">
+          <div class="partner-row">
+            <div>
+              <small id="roleplaySpeaker" style="font-weight:800; color:var(--accent-indigo);"></small>
+              <p class="partner-quote" id="roleplayPrompt"></p>
+            </div>
+            <button type="button" class="btn-globe" id="btnTogglePromptTr" title="Toggle translation" aria-label="Toggle translation">🌐</button>
+          </div>
+          <div class="tr-drawer" id="roleplayPromptTr" style="margin-bottom:10px;"></div>
+          <button type="button" class="btn-sound" id="btnPlayRoleplay" style="margin-bottom:12px;">🔊 Listen to Partner</button>
+
+          <div class="choices-col" id="roleplayOptions"></div>
+          <div class="msg-box" id="roleplayFeedback"></div>
+        </div>
+      </div>
+
+      <div class="module-block">
+        <div class="module-head">03 • Active Recall</div>
+        <div class="recall-card">
+          <p class="recall-text" id="recallSituation"></p>
+          <div class="recall-bar">
+            <input type="text" id="recallInput" class="recall-field" placeholder="Type your answer in English...">
+            <button type="button" class="btn-indigo" id="btnCheckRecall">Check</button>
+            <button type="button" class="btn-outline" id="btnShowSample">Model</button>
+          </div>
+          <div class="msg-box" id="recallFeedback"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section id="method-track" class="lower-band">
+    <div class="info-card">
+      <h3>Method &amp; A2 → B2 Track</h3>
+      <ul class="mini-list">
+        <li><strong>Lexical Chunks:</strong> Ready-made expressions used in real speech instead of isolated grammar rules.</li>
+        <li><strong>Shadowing:</strong> Listen at 1.0x or 0.75x and repeat immediately to train rhythm and intonation.</li>
+        <li><strong>A2 → B2 Progression:</strong> Everyday &amp; social → travel &amp; delays → workplace updates → polite opinions.</li>
+      </ul>
     </div>
-  </div>
-</section>
 
-<!-- METHODOLOGY -->
-<section id="method" class="section section-alt">
-  <div class="container">
-    <h2>Why Person English Class Works</h2>
-    <p class="section-intro">
-      Built on proven principles from leading international schools (Communicative Language Teaching &amp; Lexical Approach).
-    </p>
-
-    <div class="grid">
-      <div class="card">
-        <h3>1. Lexical Chunks, Not Word Lists</h3>
-        <p>Native speakers think in ready-made blocks like <em>"Count me in"</em> or <em>"On track to wrap up"</em>. Learning chunks cuts hesitation in half.</p>
-      </div>
-      <div class="card">
-        <h3>2. Shadowing Technique</h3>
-        <p>Listening at normal and 0.75x speeds and repeating immediately trains muscle memory, intonation, and connected speech.</p>
-      </div>
-      <div class="card">
-        <h3>3. Communicative Roleplays</h3>
-        <p>Instead of fill-in-the-blank verb tables, you practice reacting to realistic prompts under context.</p>
-      </div>
-      <div class="card">
-        <h3>4. Active Recall Loop</h3>
-        <p>Retrieving phrases from memory strengthens long-term retention far more effectively than passive reading.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- MODULES -->
-<section id="modules" class="section">
-  <div class="container">
-    <h2>A2 → B2 Fluency Track</h2>
-    <p class="section-intro">
-      Structured progression from everyday survival to confident professional conversations.
-    </p>
-
-    <div class="grid">
-      <div class="card">
-        <h3>Module 1 (A2): Everyday &amp; Social</h3>
-        <p>Ordering, small talk, asking for clarification, and expressing preferences naturally.</p>
-      </div>
-      <div class="card">
-        <h3>Module 2 (A2+): Travel &amp; Logistics</h3>
-        <p>Airports, hotels, handling delays, directions, and unexpected changes calmly.</p>
-      </div>
-      <div class="card">
-        <h3>Module 3 (B1): Opinions &amp; Storytelling</h3>
-        <p>Sharing past experiences, agreeing/disagreeing politely, and keeping conversations flowing.</p>
-      </div>
-      <div class="card">
-        <h3>Module 4 (B2): Workplace &amp; Meetings</h3>
-        <p>Giving status updates, aligning priorities, proposing solutions, and speaking clearly on calls.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT / PLACEMENT -->
-<section id="contact" class="section section-alt">
-  <div class="container">
-    <h2>Get a Personalized Study Plan</h2>
-    <p class="section-intro">
-      Want live conversation feedback or a custom A2 → B2 roadmap? Leave your details below.
-    </p>
-
-    <div class="contact-box">
+    <div class="info-card" id="contact-card">
+      <h3>Book a Free Trial Class</h3>
       <form id="contactForm">
-        <div class="form-group">
-          <label for="name">Your Name</label>
-          <input type="text" id="name" name="name" placeholder="Enter your name" required>
+        <div class="field-row">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required>
         </div>
-
-        <div class="form-group">
+        <div class="field-row">
           <label for="email">Email</label>
           <input type="email" id="email" name="email" placeholder="you@example.com" required>
         </div>
-
-        <div class="form-group">
-          <label for="level">Current Level</label>
+        <div class="field-row">
+          <label for="level">Target / Current Level</label>
           <select id="level" name="level">
-            <option value="A2">A2 - Pre-Intermediate (I understand basics, freeze when speaking)</option>
-    
+            <option value="A2">A2 — Pre-Intermediate</option>
+            <option value="B1">B1 — Intermediate</option>
+            <option value="B2">B2 — Upper-Intermediate</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-indigo">Request Session</button>
+        <p id="formStatus" class="msg-box" style="margin-top:10px;"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    Person English Class • A2 → B2 Speaking &amp; Listening Studio
+  </footer>
+
+  <script src="js/lessons.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    const scenarios = typeof LESSONS_DATA !== 'undefined' ? LESSONS_DATA : [];
+    const STORAGE_KEY = 'person_english_studio_v2';
+    let progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"completed":[],"score":0,"listens":0}');
+    let currentIndex = 0;
+
+    function saveProgress() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      updateStatsUI();
+    }
+
+    function updateStatsUI() {
+      document.getElementById('statCompleted').textContent = `${progress.completed.length}/${scenarios.length}`;
+      document.getElementById('statScore').textContent = progress.score;
+      document.getElementById('statListens').textContent = progress.listens;
+    }
+
+    function speakEnglish(text, rate = 1.0) {
+      if (!('speechSynthesis' in window)) {
+        alert('Browser speech synthesis not supported.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.rate = rate;
+      window.speechSynthesis.speak(utterance);
+      progress.listens += 1;
+      saveProgress();
+    }
+
+    function markScenarioComplete(scenarioId, points) {
+      if (!progress.completed.includes(scenarioId)) {
+        progress.completed.push(scenarioId);
+        progress.score += points;
+        saveProgress();
+        renderTopicTabs();
+      }
+    }
+
+    function renderTopicTabs() {
+      const container = document.getElementById('topicButtons');
+      container.innerHTML = '';
+      scenarios.forEach((sc, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isDone = progress.completed.includes(sc.id);
+        btn.className = 'topic-btn' + (idx === currentIndex ? ' active' : '');
+        btn.textContent = (isDone ? '✓ ' : '') + sc.tab;
+        btn.addEventListener('click', () => {
+          currentIndex = idx;
+          renderTopicTabs();
+          renderScenario(idx);
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderScenario(idx) {
+      if (!scenarios.length) return;
+      const sc = scenarios[idx];
+      document.getElementById('labLevel').textContent = sc.level;
+      document.getElementById('labTitle').textContent = sc.title;
+
+      const chunkList = document.getElementById('chunkList');
+      chunkList.innerHTML = '';
+      sc.chunks.forEach((chunk, cIdx) => {
+        const div = document.createElement('div'
