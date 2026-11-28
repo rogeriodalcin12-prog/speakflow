@@ -1,0 +1,28 @@
+body{
+  font-family: Arial, sans-serif;
+  margin:0;
+  padding:0;
+}
+
+header{
+  background:#2563eb;
+  color:white;
+  padding:20px;
+}
+
+.hero{
+  padding:60px 20px;
+  background:#f5f7ff;
+}
+
+h1{
+  color:#1e3a8a;
+}
+
+.btn-primary{
+  background:#2563eb;
+  color:white;
+  padding:12px 20px;
+  text-decoration:none;
+  border-radius:8px;
+}
