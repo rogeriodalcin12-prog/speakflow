@@ -1,205 +1,220 @@
-// Conteúdo das aulas do Person English Class
-// Cada item traz a frase em inglês, a tradução contextualizada e a dica de uso.
+// Conteúdo das aulas do Person English Class alinhado ao currículo CEFR (A2 -> B2)
 
 const LESSONS_DATA = [
   {
-    id: 'social',
-    tab: '1. Coffee & Small Talk',
-    level: 'Level A2 • Everyday Fluency',
-    title: 'Natural Small Talk Without Awkward Pauses',
+    id: 'a2-01-routine',
+    code: 'A2-01',
+    cefr: 'A2',
+    tab: 'A2-01 • Routine & Small Talk',
+    level: 'A2 • Present Simple & Frequency',
+    title: 'Talking About Daily Routine & Catching Up Naturally',
+    twist: 'Twist: Your colleague suddenly asks if you can swap tomorrow morning’s shift.',
+    brTrap: 'Watch out for "I have 30 years" or "I make exercise". In English: "I\'m 30" and "I work out / exercise".',
     chunks: [
       {
         phrase: "How's your week going so far?",
         translation: "Como está indo a sua semana até agora?",
-        meaning: "Natural opener (more fluent than 'How are you?')."
+        meaning: "Natural conversation opener for daily check-ins."
+      },
+      {
+        phrase: "I usually kick off my day around six.",
+        translation: "Eu costumo começar o meu dia por volta das seis.",
+        meaning: "Good chunk for routine + frequency without sounding robotic."
       },
       {
         phrase: "I've been pretty swamped lately, to be honest.",
         translation: "Para ser sincero, tenho ficado bem atolado de coisa ultimamente.",
-        meaning: "Means 'I've been very busy recently.'"
-      },
-      {
-        phrase: "That sounds like a great plan. Count me in!",
-        translation: "Parece um ótimo plano. Pode contar comigo!",
-        meaning: "Enthusiastic way to accept an invitation."
+        meaning: "Expresses a busy workload naturally."
       }
     ],
     roleplay: {
-      speaker: "Colleague at coffee break:",
-      prompt: "Hey! Long time no see. How's your week going so far?",
-      promptTranslation: "Ei! Quanto tempo. Como está indo a sua semana até agora?",
+      speaker: "Colleague (with a last-minute twist):",
+      prompt: "Hey! How's your week going so far? Also, could we swap tomorrow morning's slot?",
+      promptTranslation: "Ei! Como está indo a sua semana até agora? Aliás, daria para trocarmos o horário de amanhã de manhã?",
       options: [
         {
-          text: "It's been pretty busy, to be honest, but things are finally slowing down. How about yours?",
+          text: "Pretty busy, to be honest, but I usually start early. Let me check my schedule and get back to you.",
           correct: true,
-          feedback: "Spot on! You answered naturally and bounced the conversation back with 'How about yours?'."
+          feedback: "Great response! You answered the opener, handled the twist calmly, and gave a natural next step."
         },
         {
-          text: "My week is going fine. Yes.",
+          text: "I have many works and I am doing exercise now.",
           correct: false,
-          feedback: "Grammatically okay, but too abrupt—it stops the conversation dead. Try adding a detail and a follow-up question."
+          feedback: "Two common Brazilian traps: 'work' is uncountable (not 'many works') and we say 'exercising / working out', not 'doing exercise'."
         },
         {
-          text: "I am having many works in this week.",
+          text: "My week is good. Tomorrow no.",
           correct: false,
-          feedback: "Direct translation from Portuguese ('muitos trabalhos'). In English, 'work' is uncountable—use 'I've been pretty swamped' or 'I have a lot on my plate'."
+          feedback: "Too telegraphic for A2+. Try a complete short sentence like 'I'm tied up tomorrow morning, sorry.'"
         }
       ]
     },
     recall: {
-      situation: "Situation: A friend invites you to grab lunch on Friday and you want to say you're definitely joining. Use one of the chunks above:",
-      keywords: ["count me in", "sounds like", "great plan"],
-      sample: "That sounds like a great plan. Count me in!"
+      situation: "Task (A2-01): Say what time you usually start your day and add that you're pretty busy this week:",
+      keywords: ["usually", "start", "swamped", "busy", "day"],
+      sample: "I usually kick off my day early, and I've been pretty swamped this week."
     }
   },
   {
-    id: 'travel',
-    tab: '2. Travel & Delays',
-    level: 'Level A2+ • Survival & Logistics',
-    title: 'Handling Flight Delays & Hotel Check-in Calmly',
+    id: 'b1-02-work',
+    code: 'B1-02',
+    cefr: 'B1',
+    tab: 'B1-02 • Work & Milestones',
+    level: 'B1 • Present Perfect vs. Past Simple',
+    title: 'Sharing Work Progress, Milestones & Delays',
+    twist: 'Twist: A dependency on another team is holding up one deliverable.',
+    brTrap: 'Avoid saying "Let\'s combine tomorrow" for aligning plans. Use "Let\'s touch base / align on next steps".',
     chunks: [
-      {
-        phrase: "Could you point me in the right direction?",
-        translation: "Você poderia me indicar a direção certa?",
-        meaning: "Polite way to ask where something is."
-      },
-      {
-        phrase: "My flight got delayed, so I'm running behind schedule.",
-        translation: "Meu voo atrasou, então estou um pouco atrasado em relação ao horário.",
-        meaning: "Explaining you are late due to a delay."
-      },
-      {
-        phrase: "Is there any chance we could get an early check-in?",
-        translation: "Há alguma chance de fazermos check-in antecipado?",
-        meaning: "Polite request when arriving early at a hotel."
-      }
-    ],
-    roleplay: {
-      speaker: "Hotel Receptionist:",
-      prompt: "Welcome to Grand Harbor Hotel! Our standard check-in starts at 3 PM, and it's currently 11 AM.",
-      promptTranslation: "Bem-vindo ao Grand Harbor Hotel! Nosso check-in padrão começa às 15h e agora são 11h.",
-      options: [
-        {
-          text: "I understand. Is there any chance we could get an early check-in, or leave our bags here?",
-          correct: true,
-          feedback: "Excellent! 'Is there any chance...' is polite, natural, and offers a practical alternative."
-        },
-        {
-          text: "I want my room now because I am tired.",
-          correct: false,
-          feedback: "Too direct/demanding in English. Softening requests with 'Is there any chance...' gets much better results."
-        },
-        {
-          text: "Can I make check-in more early?",
-          correct: false,
-          feedback: "Avoid 'make check-in' and 'more early'. Say 'get an early check-in'."
-        }
-      ]
-    },
-    recall: {
-      situation: "Situation: You are lost in an airport terminal and want to politely ask an attendant where Gate B12 is:",
-      keywords: ["point me", "right direction", "could you"],
-      sample: "Excuse me, could you point me in the right direction for Gate B12?"
-    }
-  },
-  {
-    id: 'workplace',
-    tab: '3. Workplace & Meetings',
-    level: 'Level B1/B2 • Professional English',
-    title: 'Giving Clear Status Updates & Aligning Priorities',
-    chunks: [
-      {
-        phrase: "Just to give you a quick heads-up...",
-        translation: "Só para te dar um aviso rápido...",
-        meaning: "Used to warn or inform someone in advance."
-      },
       {
         phrase: "We're currently on track to wrap this up by Friday.",
         translation: "Estamos no ritmo certo para concluir isso até sexta-feira.",
-        meaning: "Means 'We are progressing as planned to finish by Friday.'"
+        meaning: "Used to report steady progress toward a deadline."
       },
       {
-        phrase: "Let's touch base tomorrow morning to align on next steps.",
-        translation: "Vamos conversar rapidinho amanhã de manhã para alinhar os próximos passos.",
-        meaning: "Means 'Let's have a quick check-in tomorrow to agree on actions.'"
+        phrase: "Just to give you a quick heads-up...",
+        translation: "Só para te dar um aviso rápido...",
+        meaning: "Flags an upcoming detail or potential blocker early."
+      },
+      {
+        phrase: "Let's touch base tomorrow to align on next steps.",
+        translation: "Vamos conversar rapidinho amanhã para alinhar os próximos passos.",
+        meaning: "Sets up a brief alignment check-in."
       }
     ],
     roleplay: {
-      speaker: "Project Stakeholder on a call:",
-      prompt: "How are we looking on the integration release for this week?",
-      promptTranslation: "Como estamos em relação ao lançamento da integração desta semana?",
+      speaker: "Stakeholder (with a blocker twist):",
+      prompt: "Are we still on track for Friday? Another team said their part isn't ready yet.",
+      promptTranslation: "Ainda estamos no prazo de sexta? Outro time disse que a parte deles ainda não está pronta.",
       options: [
         {
-          text: "We're on track to wrap up testing today. Just a quick heads-up—we'll need final sign-off tomorrow morning.",
+          text: "Thanks for the heads-up. We've finished our core build, and we'll touch base tomorrow to align on the impact.",
           correct: true,
-          feedback: "Clear, executive, and natural! Using 'on track', 'wrap up', and 'heads-up' sounds completely fluent."
+          feedback: "Strong B1 control! You used Present Perfect for a completed milestone and 'touch base / align' naturally."
         },
         {
-          text: "We are doing the tests and maybe finish Friday.",
+          text: "Yesterday we finish the code, but maybe Friday no.",
           correct: false,
-          feedback: "A bit vague for a stakeholder update. Use 'on track to wrap up' to sound confident and precise."
+          feedback: "Watch past tense ('finished') and avoid 'Friday no'. Use 'We might need to adjust the Friday target'."
         },
         {
-          text: "Let's combine tomorrow the next steps.",
+          text: "We are making progress since two weeks ago.",
           correct: false,
-          feedback: "False friend! 'Combinar' in English is 'align on' or 'touch base about', not 'combine'."
+          feedback: "In English, use 'for two weeks' (duration) or 'since two weeks ago' with past/present perfect care—'We've been making progress for two weeks' sounds natural."
         }
       ]
     },
     recall: {
-      situation: "Situation: End a meeting by suggesting a quick check-in tomorrow to align on the next steps:",
-      keywords: ["touch base", "align", "next steps"],
-      sample: "Let's touch base tomorrow to align on the next steps."
+      situation: "Task (B1-02): Give a quick heads-up that you're on track to finish this week and suggest aligning tomorrow:",
+      keywords: ["heads-up", "on track", "touch base", "align"],
+      sample: "Just a quick heads-up: we're on track to wrap this up, and we can touch base tomorrow to align."
     }
   },
   {
-    id: 'opinions',
-    tab: '4. Opinions & Debates',
-    level: 'Level B2 • Expressing Nuance',
-    title: 'Agreeing, Disagreeing Politely & Explaining Ideas',
+    id: 'b1-08-travel',
+    code: 'B1-08',
+    cefr: 'B1',
+    tab: 'B1-08 • Travel & Problems',
+    level: 'B1 • Polite Requests & Phrasal Verbs',
+    title: 'Solving Travel Snags & Unexpected Changes',
+    twist: 'Twist: Your connection is delayed and you need to adjust your arrival.',
+    brTrap: 'Don\'t say "I lost the hour" or "I made a reservation in hotel". Say "I missed my connection" or "I booked a room".',
+    chunks: [
+      {
+        phrase: "My flight got delayed, so I'm running behind schedule.",
+        translation: "Meu voo atrasou, então estou atrasado em relação ao horário previsto.",
+        meaning: "Explains a schedule slip clearly and calmly."
+      },
+      {
+        phrase: "Could you point me in the right direction?",
+        translation: "Você poderia me indicar a direção certa?",
+        meaning: "Polite request for directions or guidance."
+      },
+      {
+        phrase: "Is there any chance we could sort this out today?",
+        translation: "Há alguma chance de resolvermos isso hoje?",
+        meaning: "'Sort out' is a high-frequency B1 phrasal verb for fixing/arranging things."
+      }
+    ],
+    roleplay: {
+      speaker: "Service Desk Agent (with a twist):",
+      prompt: "Your connecting flight was pushed back two hours. Do you still need the same transfer?",
+      promptTranslation: "Seu voo de conexão foi adiado em duas horas. Você ainda precisa do mesmo translado?",
+      options: [
+        {
+          text: "I'm running behind schedule now, so is there any chance we could sort out a later pickup?",
+          correct: true,
+          feedback: "Very natural! Combining 'running behind schedule' with 'sort out' fits B1 problem-solving smoothly."
+        },
+        {
+          text: "I lost the time of the car.",
+          correct: false,
+          feedback: "Literal Portuguese transfer ('perdi a hora'). Say 'I'm running late' or 'I missed the earlier pickup'."
+        },
+        {
+          text: "You can help me with problem?",
+          correct: false,
+          feedback: "Missing article and inversion: say 'Could you help me with a quick issue?'"
+        }
+      ]
+    },
+    recall: {
+      situation: "Task (B1-08): Tell someone you're running behind schedule and ask if you can sort out a later time:",
+      keywords: ["running behind", "sort out", "chance"],
+      sample: "I'm running behind schedule—is there any chance we could sort out a later time?"
+    }
+  },
+  {
+    id: 'b2-07-meetings',
+    code: 'B2-07',
+    cefr: 'B2',
+    tab: 'B2-07 • Meetings & Trade-offs',
+    level: 'B2 • Interrupting, Clarifying & Hedging',
+    title: 'Navigating Trade-offs & Aligning Decisions in Meetings',
+    twist: 'Twist: Someone pushes for a rushed scope increase right before launch.',
+    brTrap: 'Avoid sounding aggressive when disagreeing ("You are wrong"). Frame trade-offs with hedging and nuance.',
     chunks: [
       {
         phrase: "I see where you're coming from, however...",
-        translation: "Entendo o seu ponto de vista, porém...",
-        meaning: "Respectful way to acknowledge a point before disagreeing."
+        translation: "Entendo de onde vem o seu ponto, porém...",
+        meaning: "Acknowledges a perspective before introducing a counter-point."
       },
       {
         phrase: "From my perspective, the biggest trade-off is...",
         translation: "Na minha perspectiva, o maior custo-benefício/troca é...",
-        meaning: "Introduces your viewpoint while weighing pros and cons."
+        meaning: "Frames decisions around competing priorities or risks."
       },
       {
-        phrase: "That's a fair point—I hadn't thought of it that way.",
-        translation: "É um ponto justo — eu não tinha pensado por esse lado.",
-        meaning: "Natural way to concede when someone makes a good argument."
+        phrase: "To recap what we just agreed on...",
+        translation: "Para recapitular o que acabamos de combinar...",
+        meaning: "Useful meeting marker to clarify and lock in decisions."
       }
     ],
     roleplay: {
-      speaker: "Team Lead:",
-      prompt: "I think we should launch all features at once instead of releasing in phases.",
-      promptTranslation: "Acho que devemos lançar todas as funcionalidades de uma vez em vez de liberar em fases.",
+      speaker: "Senior Colleague (with a scope twist):",
+      prompt: "Let's squeeze two extra metrics into this release—it won't take long, will it?",
+      promptTranslation: "Vamos encaixar duas métricas extras nesta entrega — não vai demorar muito, vai?",
       options: [
         {
-          text: "I see where you're coming from, however releasing in phases reduces risk and lets us get user feedback faster.",
+          text: "I see where you're coming from, however adding scope now creates a trade-off with stability. Let's recap our main goal first.",
           correct: true,
-          feedback: "Masterful B2 diplomacy! Validating first with 'I see where you're coming from' keeps the conversation collaborative."
+          feedback: "Sharp B2 phrasing! You validated the idea, named the trade-off, and steered back to alignment."
         },
         {
-          text: "No, you are wrong because that is very risky.",
+          text: "No, this is impossible and a bad idea.",
           correct: false,
-          feedback: "Too blunt for professional or social English. Soften disagreement with 'I see where you're coming from, however...'."
+          feedback: "Too blunt for collaborative B2 meetings. Use hedging and explain the trade-off instead."
         },
         {
-          text: "I agree in parts, but no.",
+          text: "I agree in part, maybe we do.",
           correct: false,
-          feedback: "Direct translation of 'concordo em partes'. Use 'That's a fair point, though...' instead."
+          feedback: "Sounds hesitant rather than analytical. Be specific about why or when it makes sense."
         }
       ]
     },
     recall: {
-      situation: "Situation: Someone shares an argument you hadn't considered before and you want to acknowledge it:",
-      keywords: ["fair point", "hadn't thought", "thought of it"],
-      sample: "That's a fair point—I hadn't thought of it that way."
+      situation: "Task (B2-07): Acknowledge another view, point out a trade-off, and recap the next step:",
+      keywords: ["trade-off", "recap", "see where", "perspective"],
+      sample: "I see where you're coming from, however the biggest trade-off is timeline risk. To recap, we'll keep the core scope."
     }
   }
 ];
