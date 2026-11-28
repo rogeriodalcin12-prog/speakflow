@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,6 +11,230 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      color: #1e293b;
+      line-height: 1.6;
+      background-color: #ffffff;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Cabeçalho e navegação */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    header nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    header nav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    header nav a:hover {
+      text-decoration: underline;
+    }
+
+    .btn-nav {
+      display: inline-block;
+      background: #ffffff;
+      color: #1e3a8a;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+
+    /* Hero */
+    .hero-content {
+      max-width: 760px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      line-height: 1.15;
+      margin: 0 0 16px;
+    }
+
+    .hero-text p {
+      font-size: 1.08rem;
+      color: #475569;
+      margin: 0 0 24px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      background: transparent;
+      color: #1e3a8a;
+      border: 1.5px solid #2563eb;
+      padding: 11px 20px;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    /* Seções do curso */
+    .section {
+      padding: 68px 20px;
+    }
+
+    .section-alt {
+      background-color: #f8fafc;
+    }
+
+    .section h2 {
+      color: #1e3a8a;
+      font-size: 1.85rem;
+      margin: 0 0 10px;
+    }
+
+    .section-intro {
+      color: #475569;
+      max-width: 680px;
+      margin: 0 0 32px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .card h3 {
+      color: #0f172a;
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+    }
+
+    .card p {
+      color: #475569;
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #2563eb;
+      margin-bottom: 6px;
+    }
+
+    /* Contato */
+    .contact-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 28px;
+      max-width: 640px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #ffffff;
+    }
+
+    .form-status {
+      margin-top: 12px;
+      font-weight: 600;
+      color: #1e3a8a;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      h1 {
+        font-size: 1.9rem;
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -56,8 +279,156 @@
       </p>
 
       <div class="hero-buttons">
-        <a href="#contact" class="btn-primary">
+        <a href="#contact" id="ctaButton" class="btn-primary">
           Start Now
         </a>
 
         <a href="#method" class="btn-secondary">
+          Explore Method
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section id="method" class="section">
+  <div class="container">
+    <h2>The SpeakFlow Method</h2>
+    <p class="section-intro">
+      Designed for learners moving from A2 to B2 who want practical fluency in everyday and professional situations.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>1. Active Listening</h3>
+        <p>Train your ear with natural speech patterns, common reductions, and real-world audio at progressive speeds.</p>
+      </div>
+      <div class="card">
+        <h3>2. Guided Speaking</h3>
+        <p>Practice structured prompts and response patterns so you express ideas directly without mental translation.</p>
+      </div>
+      <div class="card">
+        <h3>3. High-Frequency Chunks</h3>
+        <p>Learn useful phrases and collocations in context instead of memorizing isolated word lists.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="results" class="section section-alt">
+  <div class="container">
+    <h2>Expected Results</h2>
+    <p class="section-intro">
+      Clear milestones to track your progress from basic confidence to independent communication.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="stat-number">A2 → B2</div>
+        <h3>Progression Target</h3>
+        <p>Handle meetings, travel, daily routines, and explanations with greater clarity and autonomy.</p>
+      </div>
+      <div class="card">
+        <div class="stat-number">3x/week</div>
+        <h3>Consistent Practice</h3>
+        <p>Short, repeatable speaking and listening routines built to fit into busy schedules.</p>
+      </div>
+      <div class="card">
+        <div class="stat-number">100%</div>
+        <h3>Practical Focus</h3>
+        <p>Every topic connects directly to real conversations, comprehension, and natural phrasing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="modules" class="section">
+  <div class="container">
+    <h2>Course Modules</h2>
+    <p class="section-intro">
+      A step-by-step track organized by real communication scenarios.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Module 1: Everyday &amp; Travel</h3>
+        <p>Ask for directions, handle bookings, order food, and navigate everyday interactions smoothly.</p>
+      </div>
+      <div class="card">
+        <h3>Module 2: Opinions &amp; Storytelling</h3>
+        <p>Share experiences, explain preferences, agree or disagree politely, and keep conversations flowing.</p>
+      </div>
+      <div class="card">
+        <h3>Module 3: Workplace &amp; Tech</h3>
+        <p>Give status updates, ask clarifying questions, join calls, and discuss projects clearly.</p>
+      </div>
+      <div class="card">
+        <h3>Module 4: Listening &amp; Fluency Lab</h3>
+        <p>Build speed and accuracy with shadowing, comprehension drills, and spontaneous speaking prompts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section section-alt">
+  <div class="container">
+    <h2>Book a Free Lesson</h2>
+    <p class="section-intro">
+      Leave your details below to get started or reach out to schedule an introductory session.
+    </p>
+
+    <div class="contact-box">
+      <form id="contactForm">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" placeholder="Enter your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="level">Current Level</label>
+          <select id="level" name="level">
+            <option value="A2">A2 - Elementary / Pre-Intermediate</option>
+            <option value="B1">B1 - Intermediate</option>
+            <option value="B2">B2 - Upper-Intermediate</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-primary">
+          Request Free Lesson
+        </button>
+
+        <p id="formStatus" class="form-status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    SpeakFlow English — Speaking &amp; Listening Course
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+<script>
+  const contactForm = document.getElementById('contactForm');
+  const formStatus = document.getElementById('formStatus');
+
+  if (contactForm && formStatus) {
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('name').value.trim();
+      formStatus.textContent = 'Thanks, ' + (nameInput || 'friend') + '! Your request has been noted.';
+      contactForm.reset();
+    });
+  }
+</script>
+</body>
+</html>
