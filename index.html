@@ -3,9 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Person English Class — CEFR Speaking &amp; Listening Studio</title>
-
-  <link rel="stylesheet" href="css/style.css">
+  <title>Person English Class — Speaking Studio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,18 +11,25 @@
 
   <style>
     :root {
-      --bg-canvas: #fff7ed;
-      --surface: #ffffff;
-      --accent-orange: #ea580c;
-      --accent-coral: #f97316;
-      --accent-indigo: #4338ca;
-      --accent-indigo-soft: #eef2ff;
-      --accent-green: #15803d;
-      --accent-green-soft: #dcfce7;
-      --accent-amber-soft: #fef3c7;
-      --text-main: #18181b;
-      --text-sub: #52525b;
+      --bg-app: #fff8f1;
+      --bg-card: #ffffff;
+      --bg-tint: #fff1e6;
+      --ink: #111827;
+      --muted: #4b5563;
       --line: #fed7aa;
+      --line-soft: #e5e7eb;
+      --orange: #f97316;
+      --orange-deep: #ea580c;
+      --indigo: #4338ca;
+      --indigo-soft: #eef2ff;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --amber: #92400e;
+      --amber-soft: #fef3c7;
+      --radius-xl: 26px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow-card: 0 10px 30px -12px rgba(17, 24, 39, 0.12);
     }
 
     * {
@@ -37,587 +42,641 @@
 
     body {
       margin: 0;
-      font-family: 'Plus Jakarta Sans', 'Inter', Arial, sans-serif;
-      background: var(--bg-canvas);
-      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(249, 115, 22, 0.14), transparent 36%),
+        radial-gradient(circle at 90% 14%, rgba(67, 56, 202, 0.10), transparent 38%),
+        var(--bg-app);
+      color: var(--ink);
       line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
 
+    /* Header moderno e enxuto */
     .topbar {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
       position: sticky;
       top: 0;
-      z-index: 40;
+      z-index: 50;
+      background: rgba(255, 248, 241, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(251, 146, 60, 0.25);
     }
 
     .topbar-inner {
-      max-width: 1220px;
+      max-width: 1280px;
       margin: 0 auto;
       padding: 14px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
-    .brand-group {
+    .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      flex-wrap: wrap;
     }
 
-    .brand-name {
-      font-size: 1.25rem;
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--orange), var(--indigo));
+      display: grid;
+      place-items: center;
+      color: #ffffff;
       font-weight: 800;
+      font-size: 1rem;
+      box-shadow: 0 6px 14px rgba(67, 56, 202, 0.22);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.15rem;
       letter-spacing: -0.03em;
     }
 
-    .brand-pill {
-      background: var(--accent-indigo-soft);
-      color: var(--accent-indigo);
-      font-size: 0.78rem;
+    .brand-sub {
+      font-size: 0.75rem;
       font-weight: 700;
+      color: var(--indigo);
+      background: var(--indigo-soft);
       padding: 4px 10px;
       border-radius: 999px;
     }
 
-    .quick-nav {
+    .top-links {
       display: flex;
       align-items: center;
-      gap: 16px;
-      font-size: 0.9rem;
-      font-weight: 600;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
-    .quick-nav a {
-      color: var(--text-sub);
+    .top-link {
       text-decoration: none;
-    }
-
-    .quick-nav a:hover {
-      color: var(--accent-orange);
-    }
-
-    .pill-cta {
-      background: linear-gradient(135deg, var(--accent-coral), var(--accent-orange));
-      color: #ffffff !important;
-      padding: 8px 16px;
-      border-radius: 999px;
+      color: var(--muted);
       font-weight: 700;
-      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
+      font-size: 0.86rem;
+      padding: 7px 12px;
+      border-radius: 999px;
+      transition: all 0.15s ease;
     }
 
-    .studio-wrap {
-      max-width: 1220px;
+    .top-link:hover {
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    .top-link.primary {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    /* Container principal responsivo */
+    .studio-shell {
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 24px 20px 52px;
+      padding: 24px 20px 56px;
       display: grid;
-      grid-template-columns: 330px 1fr;
+      grid-template-columns: minmax(290px, 340px) minmax(0, 1fr);
       gap: 24px;
       align-items: start;
     }
 
-    .sidebar {
+    .rail {
       display: flex;
       flex-direction: column;
       gap: 16px;
       position: sticky;
-      top: 76px;
+      top: 82px;
     }
 
-    .hero-mini {
-      background: linear-gradient(145deg, #fffedd 0%, #ffedd5 100%);
-      border: 1.5px solid var(--line);
-      border-radius: 24px;
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius-xl);
       padding: 20px;
+      box-shadow: var(--shadow-card);
     }
 
-    .hero-mini h1 {
+    .hero-card {
+      background: linear-gradient(155deg, #ffffff 0%, #fff3e6 100%);
+      border: 1.5px solid var(--line);
+    }
+
+    .hero-card h1 {
       margin: 0 0 8px;
-      font-size: 1.48rem;
-      line-height: 1.18;
+      font-size: 1.5rem;
+      line-height: 1.15;
       font-weight: 800;
       letter-spacing: -0.03em;
     }
 
-    .hero-mini p {
-      margin: 0 0 14px;
+    .hero-card p {
+      margin: 0 0 16px;
       font-size: 0.9rem;
-      color: var(--text-sub);
+      color: var(--muted);
     }
 
-    .metrics-row {
+    .kpi-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
     }
 
-    .metric-box {
+    .kpi {
       background: #ffffff;
-      border-radius: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
       padding: 10px 6px;
       text-align: center;
-      border: 1px solid #ffedd5;
     }
 
-    .metric-box strong {
+    .kpi strong {
       display: block;
       font-size: 1.15rem;
       font-weight: 800;
-      color: var(--accent-orange);
+      color: var(--orange-deep);
     }
 
-    .metric-box span {
+    .kpi span {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .group-label {
       font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--text-sub);
-    }
-
-    .panel-card {
-      background: var(--surface);
-      border: 1.5px solid #e4e4e7;
-      border-radius: 24px;
-      padding: 18px;
-    }
-
-    .panel-label {
-      font-size: 0.75rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-sub);
-      margin-bottom: 10px;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      margin: 0 0 8px;
     }
 
-    .mode-row, .cefr-row {
+    .pill-group {
       display: flex;
-      gap: 6px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
+      gap: 6px;
+      margin-bottom: 14px;
     }
 
-    .chip-btn {
-      background: #f4f4f5;
-      border: 1.5px solid #e4e4e7;
-      color: var(--text-main);
-      padding: 6px 11px;
+    .pill-btn {
+      border: 1.5px solid var(--line-soft);
+      background: #f9fafb;
+      color: var(--ink);
       border-radius: 999px;
-      font-size: 0.78rem;
+      padding: 6px 12px;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
+      transition: all 0.14s ease;
     }
 
-    .chip-btn.active {
-      background: var(--accent-indigo);
-      border-color: var(--accent-indigo);
+    .pill-btn:hover {
+      border-color: var(--orange);
+      background: #fff7ed;
+    }
+
+    .pill-btn.active {
+      background: var(--indigo);
+      border-color: var(--indigo);
       color: #ffffff;
     }
 
-    .topic-stack {
+    .unit-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .topic-btn {
+    .unit-btn {
       width: 100%;
       text-align: left;
-      background: #fafafa;
-      border: 1.5px solid #e4e4e7;
-      color: var(--text-main);
-      padding: 11px 13px;
-      border-radius: 14px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      background: #f9fafb;
+      border: 1.5px solid var(--line-soft);
+      color: var(--ink);
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
       font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
     }
 
-    .topic-btn:hover {
-      border-color: var(--accent-coral);
+    .unit-btn:hover {
+      border-color: var(--orange);
       background: #fff7ed;
+      transform: translateX(2px);
     }
 
-    .topic-btn.active {
-      background: var(--accent-indigo);
-      border-color: var(--accent-indigo);
+    .unit-btn.active {
+      background: linear-gradient(135deg, var(--indigo), #4f46e5);
+      border-color: var(--indigo);
       color: #ffffff;
-      box-shadow: 0 6px 16px rgba(67, 56, 202, 0.22);
+      box-shadow: 0 8px 18px rgba(67, 56, 202, 0.24);
     }
 
-    .stage-panel {
-      background: var(--surface);
-      border: 1.5px solid #e4e4e7;
-      border-radius: 28px;
+    /* Bancada principal */
+    .stage {
+      background: var(--bg-card);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius-xl);
       padding: 28px;
-      box-shadow: 0 12px 32px rgba(24, 24, 27, 0.04);
+      box-shadow: var(--shadow-card);
     }
 
-    .stage-top {
+    .stage-header {
       display: flex;
-      justify-content: space-between;
       align-items: flex-start;
+      justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
       padding-bottom: 18px;
-      border-bottom: 1.5px dashed #e4e4e7;
-      margin-bottom: 20px;
+      border-bottom: 1px solid var(--line-soft);
+      margin-bottom: 18px;
     }
 
-    .level-chip {
+    .cefr-badge {
       display: inline-block;
-      background: var(--accent-green-soft);
-      color: var(--accent-green);
-      font-size: 0.78rem;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 0.76rem;
       font-weight: 800;
       padding: 4px 12px;
       border-radius: 999px;
       margin-bottom: 8px;
     }
 
-    .stage-top h2 {
+    .stage-header h2 {
       margin: 0;
-      font-size: 1.45rem;
+      font-size: 1.55rem;
+      line-height: 1.2;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
     }
 
-    .meta-strip {
+    .context-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
       margin-bottom: 24px;
     }
 
-    .twist-banner {
-      background: var(--accent-indigo-soft);
+    .context-box {
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .context-box.twist {
+      background: var(--indigo-soft);
+      color: var(--indigo);
       border: 1px solid #c7d2fe;
-      color: var(--accent-indigo);
-      padding: 11px 14px;
-      border-radius: 14px;
-      font-size: 0.86rem;
-      font-weight: 600;
     }
 
-    .br-banner {
-      background: var(--accent-amber-soft);
+    .context-box.trap {
+      background: var(--amber-soft);
+      color: var(--amber);
       border: 1px solid #fde68a;
-      color: #78350f;
-      padding: 11px 14px;
-      border-radius: 14px;
-      font-size: 0.86rem;
-      font-weight: 600;
     }
 
-    .module-block {
+    .step-sec {
       margin-bottom: 26px;
     }
 
-    .module-block:last-child {
+    .step-sec:last-child {
       margin-bottom: 0;
     }
 
-    .module-head {
-      font-size: 0.82rem;
+    .step-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent-orange);
+      letter-spacing: 0.06em;
+      color: var(--orange-deep);
       margin-bottom: 12px;
     }
 
     .chunks-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 14px;
     }
 
-    .chunk-card {
-      background: #fffaf5;
-      border: 1.5px solid #fed7aa;
-      border-radius: 18px;
+    .chunk-tile {
+      background: var(--bg-tint);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-lg);
       padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .phrase-line {
+    .phrase-top {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 8px;
     }
 
-    .phrase-en {
+    .phrase-text {
       font-weight: 800;
       font-size: 0.98rem;
-      color: var(--text-main);
+      color: var(--ink);
     }
 
-    .btn-globe {
-      background: var(--accent-indigo-soft);
-      color: var(--accent-indigo);
+    .globe-btn {
+      background: #ffffff;
+      color: var(--indigo);
       border: 1px solid #c7d2fe;
       border-radius: 10px;
-      padding: 4px 8px;
+      padding: 5px 8px;
       font-size: 0.85rem;
       cursor: pointer;
       flex-shrink: 0;
+      transition: all 0.14s ease;
     }
 
-    .btn-globe.active {
-      background: var(--accent-indigo);
+    .globe-btn.active {
+      background: var(--indigo);
       color: #ffffff;
+      border-color: var(--indigo);
     }
 
-    .tr-drawer {
+    .tr-panel {
       display: none;
-      background: var(--accent-indigo-soft);
-      color: var(--accent-indigo);
+      margin-top: 8px;
       padding: 8px 10px;
       border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 600;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-size: 0.86rem;
+      font-weight: 700;
     }
 
-    .tr-drawer.open {
+    .tr-panel.open {
       display: block;
     }
 
-    .chunk-note {
+    .meaning-text {
+      margin: 8px 0 0;
       font-size: 0.84rem;
-      color: var(--text-sub);
-      margin: 0;
+      color: var(--muted);
     }
 
-    .audio-row {
+    .btn-row {
       display: flex;
-      gap: 8px;
       flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .btn-sound {
+    .btn-audio {
       background: #ffffff;
-      border: 1.5px solid #e4e4e7;
-      color: var(--text-main);
+      border: 1.5px solid var(--line-soft);
+      color: var(--ink);
       border-radius: 10px;
-      padding: 6px 11px;
+      padding: 7px 12px;
       font-size: 0.8rem;
       font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-sound:hover {
-      border-color: var(--accent-indigo);
-      color: var(--accent-indigo);
-    }
-
-    .roleplay-card {
-      background: #f8fafc;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 20px;
-      padding: 18px;
-    }
-
-    .partner-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .partner-quote {
-      margin: 4px 0 6px;
-      font-size: 1.04rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .choices-col {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .choice-btn {
-      text-align: left;
-      background: #ffffff;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 0.93rem;
-      font-weight: 500;
-      color: var(--text-main);
       cursor: pointer;
       font-family: inherit;
     }
 
-    .choice-btn:hover {
-      border-color: var(--accent-indigo);
+    .btn-audio:hover {
+      border-color: var(--indigo);
+      color: var(--indigo);
     }
 
-    .choice-btn.ok {
-      border-color: var(--accent-green);
-      background: var(--accent-green-soft);
+    .roleplay-box {
+      background: #f9fafb;
+      border: 1.5px solid var(--line-soft);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+
+    .partner-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .speaker {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--indigo);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .prompt-quote {
+      margin: 0 0 8px;
+      font-size: 1.04rem;
+      font-weight: 700;
+    }
+
+    .options-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 1.5px solid #d1d5db;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--indigo);
+    }
+
+    .opt-btn.right {
+      background: var(--green-soft);
+      border-color: var(--green);
       color: #14532d;
       font-weight: 700;
     }
 
-    .choice-btn.no {
-      border-color: #dc2626;
+    .opt-btn.wrong {
       background: #fef2f2;
+      border-color: #dc2626;
       color: #7f1d1d;
     }
 
-    .msg-box {
-      display: none;
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: var(--accent-indigo-soft);
-      color: var(--accent-indigo);
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-
-    .msg-box.show {
-      display: block;
-    }
-
-    .recall-card {
+    .recall-box {
       background: #fffbeb;
       border: 1.5px solid #fde68a;
-      border-radius: 20px;
+      border-radius: var(--radius-lg);
       padding: 18px;
     }
 
-    .recall-text {
+    .recall-goal {
       margin: 0 0 12px;
-      font-weight: 600;
-      color: #78350f;
       font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--amber);
     }
 
-    .recall-bar {
+    .recall-controls {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
     }
 
-    .recall-field {
+    .recall-input {
       flex: 1;
       min-width: 220px;
       padding: 11px 14px;
       border-radius: 12px;
       border: 1.5px solid #fcd34d;
       background: #ffffff;
-      font-size: 0.95rem;
       font-family: inherit;
+      font-size: 0.94rem;
     }
 
-    .btn-indigo {
-      background: var(--accent-indigo);
+    .btn-primary {
+      background: var(--indigo);
       color: #ffffff;
       border: none;
       border-radius: 12px;
       padding: 11px 18px;
+      font-family: inherit;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
-      font-size: 0.92rem;
     }
 
-    .btn-outline {
+    .btn-secondary {
       background: #ffffff;
-      color: var(--accent-indigo);
-      border: 1.5px solid var(--accent-indigo);
+      color: var(--indigo);
+      border: 1.5px solid var(--indigo);
       border-radius: 12px;
       padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
-      font-size: 0.92rem;
     }
 
-    .lower-band {
-      max-width: 1220px;
+    .feedback-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .feedback-banner.show {
+      display: block;
+    }
+
+    /* Faixa inferior informativa (sem formulário) */
+    .tracks-band {
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 0 20px 60px;
+      padding: 0 20px 56px;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
     }
 
-    .info-card {
-      background: var(--surface);
-      border: 1.5px solid #e4e4e7;
-      border-radius: 24px;
-      padding: 24px;
-    }
-
-    .info-card h3 {
-      margin: 0 0 12px;
-      font-size: 1.15rem;
+    .track-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
       font-weight: 800;
     }
 
-    .mini-list {
+    .track-card p {
       margin: 0;
-      padding-left: 18px;
-      color: var(--text-sub);
       font-size: 0.9rem;
-    }
-
-    .mini-list li {
-      margin-bottom: 8px;
-    }
-
-    .field-row {
-      margin-bottom: 12px;
-    }
-
-    .field-row label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .field-row input,
-    .field-row select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1.5px solid #d4d4d8;
-      font-family: inherit;
-      font-size: 0.92rem;
+      color: var(--muted);
     }
 
     footer {
-      background: #18181b;
-      color: #a1a1aa;
       text-align: center;
-      padding: 22px;
-      font-size: 0.88rem;
+      padding: 24px 20px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(251, 146, 60, 0.25);
     }
 
-    @media (max-width: 960px) {
-      .studio-wrap {
+    /* Responsividade tablet e mobile */
+    @media (max-width: 980px) {
+      .studio-shell {
         grid-template-columns: 1fr;
+        padding-top: 18px;
       }
-      .sidebar {
+
+      .rail {
         position: static;
       }
-      .meta-strip,
-      .lower-band {
+
+      .unit-list {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 6px;
+      }
+
+      .unit-btn {
+        width: auto;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .tracks-band {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topbar-inner {
+        padding: 12px 16px;
+      }
+
+      .studio-shell,
+      .tracks-band {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .stage,
+      .card {
+        padding: 18px;
+        border-radius: 20px;
+      }
+
+      .stage-header h2 {
+        font-size: 1.28rem;
+      }
+
+      .context-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -627,403 +686,104 @@
 
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-group">
-        <span class="brand-name">Person English Class</span>
-        <span class="brand-pill">CEFR A2 → B2 • Active Lab</span>
+      <div class="brand">
+        <div class="brand-mark">P</div>
+        <span class="brand-title">Person English Class</span>
+        <span class="brand-sub">CEFR A2 → B2</span>
       </div>
 
-      <nav class="quick-nav">
-        <a href="#studio">Practice</a>
-        <a href="#method-track">CEFR Track</a>
-        <a href="#contact-card" class="pill-cta">Placement / Session</a>
+      <nav class="top-links">
+        <a href="#studio" class="top-link">Studio</a>
+        <a href="#tracks" class="top-link">Curriculum</a>
+        <a href="#studio" class="top-link primary">Practice</a>
       </nav>
     </div>
   </header>
 
-  <main id="studio" class="studio-wrap">
-    <aside class="sidebar">
-      <section class="hero-mini">
-        <h1>Train speaking with real tasks</h1>
-        <p>Filter by CEFR level, switch study modes, toggle 🌐 translations on demand, and practice active recall.</p>
+  <main id="studio" class="studio-shell">
+    <aside class="rail">
+      <section class="card hero-card">
+        <h1>Speak with real chunks</h1>
+        <p>Shadow native audio, toggle 🌐 translations only when needed, and react to realistic twists.</p>
 
-        <div class="metrics-row">
-          <div class="metric-box">
+        <div class="kpi-grid">
+          <div class="kpi">
             <strong id="statCompleted">0/0</strong>
             <span>Done</span>
           </div>
-          <div class="metric-box">
+          <div class="kpi">
             <strong id="statScore">0</strong>
             <span>Points</span>
           </div>
-          <div class="metric-box">
+          <div class="kpi">
             <strong id="statListens">0</strong>
             <span>Audio</span>
           </div>
         </div>
       </section>
 
-      <section class="panel-card">
-        <div class="panel-label">Mode</div>
-        <div class="mode-row" id="modeButtons">
-          <button type="button" class="chip-btn active" data-mode="session">Session</button>
-          <button type="button" class="chip-btn" data-mode="review">Due Review</button>
-          <button type="button" class="chip-btn" data-mode="diagnostic">Diagnostic</button>
+      <section class="card">
+        <div class="group-label">Study Mode</div>
+        <div class="pill-group" id="modeButtons">
+          <button type="button" class="pill-btn active" data-mode="session">Session</button>
+          <button type="button" class="pill-btn" data-mode="review">Due Review</button>
+          <button type="button" class="pill-btn" data-mode="diagnostic">Diagnostic</button>
         </div>
 
-        <div class="panel-label">CEFR Level</div>
-        <div class="cefr-row" id="cefrButtons">
-          <button type="button" class="chip-btn active" data-cefr="ALL">All</button>
-          <button type="button" class="chip-btn" data-cefr="A2">A2</button>
-          <button type="button" class="chip-btn" data-cefr="B1">B1</button>
-          <button type="button" class="chip-btn" data-cefr="B2">B2</button>
+        <div class="group-label">CEFR Filter</div>
+        <div class="pill-group" id="cefrButtons">
+          <button type="button" class="pill-btn active" data-cefr="ALL">All</button>
+          <button type="button" class="pill-btn" data-cefr="A2">A2</button>
+          <button type="button" class="pill-btn" data-cefr="B1">B1</button>
+          <button type="button" class="pill-btn" data-cefr="B2">B2</button>
         </div>
 
-        <div class="panel-label">Curriculum Units</div>
-        <div class="topic-stack" id="topicButtons"></div>
+        <div class="group-label">Units</div>
+        <div class="unit-list" id="topicButtons"></div>
       </section>
     </aside>
 
-    <section class="stage-panel" id="labWorkspace">
-      <div class="stage-top">
+    <section class="stage" id="labWorkspace">
+      <div class="stage-header">
         <div>
-          <span class="level-chip" id="labLevel">A2 • Unit</span>
+          <span class="cefr-badge" id="labLevel">A2 • Unit</span>
           <h2 id="labTitle">Loading unit...</h2>
         </div>
-        <button type="button" class="btn-sound" id="btnPlayAll">🔊 Play All Chunks</button>
+        <button type="button" class="btn-audio" id="btnPlayAll">🔊 Play All Chunks</button>
       </div>
 
-      <div class="meta-strip">
-        <div class="twist-banner" id="twistBox"></div>
-        <div class="br-banner" id="brTrapBox"></div>
+      <div class="context-grid">
+        <div class="context-box twist" id="twistBox"></div>
+        <div class="context-box trap" id="brTrapBox"></div>
       </div>
 
-      <div class="module-block">
-        <div class="module-head">01 • Chunks &amp; Shadowing</div>
+      <div class="step-sec">
+        <div class="step-tag">01 • Chunks &amp; Shadowing</div>
         <div class="chunks-grid" id="chunkList"></div>
       </div>
 
-      <div class="module-block">
-        <div class="module-head">02 • Roleplay with Twist</div>
-        <div class="roleplay-card">
-          <div class="partner-row">
+      <div class="step-sec">
+        <div class="step-tag">02 • Roleplay with Twist</div>
+        <div class="roleplay-box">
+          <div class="partner-head">
             <div>
-              <small id="roleplaySpeaker" style="font-weight:800; color:var(--accent-indigo);"></small>
-              <p class="partner-quote" id="roleplayPrompt"></p>
+              <span class="speaker" id="roleplaySpeaker">Partner</span>
+              <p class="prompt-quote" id="roleplayPrompt"></p>
             </div>
-            <button type="button" class="btn-globe" id="btnTogglePromptTr" title="Toggle translation" aria-label="Toggle translation">🌐</button>
+            <button type="button" class="globe-btn" id="btnTogglePromptTr" title="Toggle translation" aria-label="Toggle translation">🌐</button>
           </div>
-          <div class="tr-drawer" id="roleplayPromptTr" style="margin-bottom:10px;"></div>
-          <button type="button" class="btn-sound" id="btnPlayRoleplay" style="margin-bottom:12px;">🔊 Hear Partner</button>
+          <div class="tr-panel" id="roleplayPromptTr"></div>
+          <div class="btn-row" style="margin-top: 8px;">
+            <button type="button" class="btn-audio" id="btnPlayRoleplay">🔊 Hear Partner</button>
+          </div>
 
-          <div class="choices-col" id="roleplayOptions"></div>
-          <div class="msg-box" id="roleplayFeedback"></div>
+          <div class="options-stack" id="roleplayOptions"></div>
+          <div class="feedback-banner" id="roleplayFeedback"></div>
         </div>
       </div>
 
-      <div class="module-block">
-        <div class="module-head">03 • Active Recall Challenge</div>
-        <div class="recall-card">
-          <p class="recall-text" id="recallSituation"></p>
-          <div class="recall-bar">
-            <input type="text" id="recallInput" class="recall-field" placeholder="Type your response in English...">
-            <button type="button" class="btn-indigo" id="btnCheckRecall">Check</button>
-            <button type="button" class="btn-outline" id="btnShowSample">Model</button>
-          </div>
-          <div class="msg-box" id="recallFeedback"></div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <section id="method-track" class="lower-band">
-    <div class="info-card">
-      <h3>CEFR Progression &amp; Method</h3>
-      <ul class="mini-list">
-        <li><strong>A2 Consolidation:</strong> Routine, past weekend, plans, comparisons, requests, and basic experiences.</li>
-        <li><strong>B1 Expansion:</strong> Past narratives, work milestones, conditions, opinions, travel issues, and habits.</li>
-        <li><strong>B2 Nuance:</strong> Viewpoints, past analysis, deduction, trade-offs, meetings, and natural speech.</li>
-      </ul>
-    </div>
-
-    <div class="info-card" id="contact-card">
-      <h3>Diagnostic / Study Request</h3>
-      <form id="contactForm">
-        <div class="field-row">
-          <label for="name">Name</label>
-          <input type="text" id="name" name="name" placeholder="Your name" required>
-        </div>
-        <div class="field-row">
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" placeholder="you@example.com" required>
-        </div>
-        <div class="field-row">
-          <label for="level">Target / Current CEFR Level</label>
-          <select id="level" name="level">
-            <option value="A2">A2 — Consolidation</option>
-            <option value="B1">B1 — Independent User</option>
-            <option value="B2">B2 — Upper-Intermediate</option>
-          </select>
-        </div>
-        <button type="submit" class="btn-indigo">Save Request</button>
-        <p id="formStatus" class="msg-box" style="margin-top:10px;"></p>
-      </form>
-    </div>
-  </section>
-
-  <footer>
-    Person English Class • CEFR A2 → B2 Speaking &amp; Listening Studio
-  </footer>
-
-  <script src="js/lessons.js"></script>
-  <script src="js/script.js"></script>
-  <script>
-    const allScenarios = typeof LESSONS_DATA !== 'undefined' ? LESSONS_DATA : [];
-    const STORAGE_KEY = 'person_english_cefr_v1';
-    let progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"completed":[],"score":0,"listens":0}');
-
-    let activeCefr = 'ALL';
-    let activeMode = 'session';
-    let currentIndex = 0;
-
-    function getVisibleScenarios() {
-      let list = activeCefr === 'ALL'
-        ? allScenarios
-        : allScenarios.filter(item => item.cefr === activeCefr);
-
-      if (activeMode === 'review') {
-        const pending = list.filter(item => !progress.completed.includes(item.id));
-        if (pending.length) list = pending;
-      } else if (activeMode === 'diagnostic') {
-        // Ordem progressiva para sondagem de nível
-        const order = { A2: 1, B1: 2, B2: 3 };
-        list = [...list].sort((a, b) => (order[a.cefr] || 9) - (order[b.cefr] || 9));
-      }
-
-      return list.length ? list : allScenarios;
-    }
-
-    function saveProgress() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
-      updateStatsUI();
-    }
-
-    function updateStatsUI() {
-      document.getElementById('statCompleted').textContent = `${progress.completed.length}/${allScenarios.length}`;
-      document.getElementById('statScore').textContent = progress.score;
-      document.getElementById('statListens').textContent = progress.listens;
-    }
-
-    function speakEnglish(text, rate = 1.0) {
-      if (!('speechSynthesis' in window)) {
-        alert('Browser speech synthesis not supported.');
-        return;
-      }
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = 'en-US';
-      utterance.rate = rate;
-      window.speechSynthesis.speak(utterance);
-      progress.listens += 1;
-      saveProgress();
-    }
-
-    function markScenarioComplete(scenarioId, points) {
-      if (!progress.completed.includes(scenarioId)) {
-        progress.completed.push(scenarioId);
-        progress.score += points;
-        saveProgress();
-        renderTopicTabs();
-      }
-    }
-
-    function renderTopicTabs() {
-      const list = getVisibleScenarios();
-      if (currentIndex >= list.length) currentIndex = 0;
-
-      const container = document.getElementById('topicButtons');
-      container.innerHTML = '';
-      list.forEach((sc, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        const isDone = progress.completed.includes(sc.id);
-        btn.className = 'topic-btn' + (idx === currentIndex ? ' active' : '');
-        btn.textContent = (isDone ? '✓ ' : '') + sc.tab;
-        btn.addEventListener('click', () => {
-          currentIndex = idx;
-          renderTopicTabs();
-          renderScenario(idx);
-        });
-        container.appendChild(btn);
-      });
-    }
-
-    function renderScenario(idx) {
-      const list = getVisibleScenarios();
-      if (!list.length) return;
-      const sc = list[idx] || list[0];
-
-      const modeSuffix = activeMode === 'diagnostic'
-        ? ' • Diagnostic Check'
-        : activeMode === 'review'
-        ? ' • Review Focus'
-        : ' • Guided Session';
-
-      document.getElementById('labLevel').textContent = `${sc.level}${modeSuffix}`;
-      document.getElementById('labTitle').textContent = sc.title;
-      document.getElementById('twistBox').textContent = sc.twist || 'Twist: Handle a sudden change in plan naturally.';
-      document.getElementById('brTrapBox').textContent = sc.brTrap || 'Tip: Avoid literal translation from Portuguese.';
-
-      const chunkList = document.getElementById('chunkList');
-      chunkList.innerHTML = '';
-      sc.chunks.forEach((chunk, cIdx) => {
-        const div = document.createElement('div');
-        div.className = 'chunk-card';
-        const trId = `tr-${sc.id}-${cIdx}`;
-        div.innerHTML = `
-          <div>
-            <div class="phrase-line">
-              <div class="phrase-en">"${chunk.phrase}"</div>
-              <button type="button" class="btn-globe" data-target="${trId}" title="Toggle translation" aria-label="Toggle translation">🌐</button>
-            </div>
-            <div class="tr-drawer" id="${trId}" style="margin-top:8px;">${chunk.translation || ''}</div>
-            <p class="chunk-note" style="margin-top:8px;">${chunk.meaning}</p>
-          </div>
-          <div class="audio-row">
-            <button type="button" class="btn-sound" data-rate="1">🔊 1.0x</button>
-            <button type="button" class="btn-sound" data-rate="0.75">🐢 0.75x</button>
-          </div>
-        `;
-
-        const trBtn = div.querySelector('.btn-globe');
-        const trBox = div.querySelector('.tr-drawer');
-        trBtn.addEventListener('click', () => {
-          const open = trBox.classList.toggle('open');
-          trBtn.classList.toggle('active', open);
-        });
-
-        div.querySelectorAll('.btn-sound').forEach(btn => {
-          btn.addEventListener('click', () => {
-            speakEnglish(chunk.phrase, parseFloat(btn.dataset.rate));
-          });
-        });
-
-        chunkList.appendChild(div);
-      });
-
-      document.getElementById('btnPlayAll').onclick = () => {
-        speakEnglish(sc.chunks.map(c => c.phrase).join(' ... '), 0.95);
-      };
-
-      document.getElementById('roleplaySpeaker').textContent = sc.roleplay.speaker;
-      document.getElementById('roleplayPrompt').textContent = `"${sc.roleplay.prompt}"`;
-
-      const promptTrBox = document.getElementById('roleplayPromptTr');
-      const promptTrBtn = document.getElementById('btnTogglePromptTr');
-      promptTrBox.textContent = sc.roleplay.promptTranslation || '';
-      promptTrBox.classList.remove('open');
-      promptTrBtn.classList.remove('active');
-      promptTrBtn.onclick = () => {
-        const open = promptTrBox.classList.toggle('open');
-        promptTrBtn.classList.toggle('active', open);
-      };
-
-      document.getElementById('btnPlayRoleplay').onclick = () => speakEnglish(sc.roleplay.prompt, 1.0);
-
-      const optionsList = document.getElementById('roleplayOptions');
-      const feedbackBox = document.getElementById('roleplayFeedback');
-      optionsList.innerHTML = '';
-      feedbackBox.className = 'msg-box';
-      feedbackBox.textContent = '';
-
-      sc.roleplay.options.forEach(opt => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'choice-btn';
-        btn.textContent = opt.text;
-        btn.addEventListener('click', () => {
-          optionsList.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('ok', 'no'));
-          btn.classList.add(opt.correct ? 'ok' : 'no');
-          feedbackBox.textContent = opt.feedback;
-          feedbackBox.className = 'msg-box show';
-          if (opt.correct) {
-            speakEnglish(opt.text, 1.0);
-            progress.score += 10;
-            saveProgress();
-          }
-        });
-        optionsList.appendChild(btn);
-      });
-
-      document.getElementById('recallSituation').textContent = sc.recall.situation;
-      const recallInput = document.getElementById('recallInput');
-      const recallFeedback = document.getElementById('recallFeedback');
-      recallInput.value = '';
-      recallFeedback.className = 'msg-box';
-      recallFeedback.textContent = '';
-
-      document.getElementById('btnCheckRecall').onclick = () => {
-        const answer = recallInput.value.trim().toLowerCase();
-        if (!answer) {
-          recallFeedback.textContent = 'Type your response in English first.';
-          recallFeedback.className = 'msg-box show';
-          return;
-        }
-        const matched = sc.recall.keywords.some(kw => answer.includes(kw));
-        if (matched) {
-          recallFeedback.textContent = `Solid attempt! Model: "${sc.recall.sample}" (+20 pts)`;
-          recallFeedback.className = 'msg-box show';
-          speakEnglish(sc.recall.sample, 1.0);
-          markScenarioComplete(sc.id, 20);
-        } else {
-          recallFeedback.textContent = `Good try! Model: "${sc.recall.sample}"`;
-          recallFeedback.className = 'msg-box show';
-        }
-      };
-
-      document.getElementById('btnShowSample').onclick = () => {
-        recallFeedback.textContent = `Model: "${sc.recall.sample}" — Say it out loud twice!`;
-        recallFeedback.className = 'msg-box show';
-        speakEnglish(sc.recall.sample, 0.95);
-      };
-    }
-
-    document.querySelectorAll('#modeButtons .chip-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#modeButtons .chip-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeMode = btn.dataset.mode;
-        currentIndex = 0;
-        renderTopicTabs();
-        renderScenario(0);
-      });
-    });
-
-    document.querySelectorAll('#cefrButtons .chip-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#cefrButtons .chip-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeCefr = btn.dataset.cefr;
-        currentIndex = 0;
-        renderTopicTabs();
-        renderScenario(0);
-      });
-    });
-
-    const contactForm = document.getElementById('contactForm');
-    const formStatus = document.getElementById('formStatus');
-    if (contactForm && formStatus) {
-      contactForm.addEventListener('submit', function (e) {
-        e.preventDefault();
-        const nameInput = document.getElementById('name').value.trim();
-        formStatus.textContent = `Saved for ${nameInput || 'student'}! Ready for practice.`;
-        contactForm.reset();
-        formStatus.className = 'msg-box show';
-      });
-    }
-
-    updateStatsUI();
-    renderTopicTabs();
-    renderScenario(0);
-  </script>
-</body>
-</html>
+      <div class="step-sec">
+        <div class="step-tag">03 • Active Recall</div>
+        <div class="recall-box">
+          <p class="recall-goal" id="recallSituation"></p>
+          <div class="recall-controls">
