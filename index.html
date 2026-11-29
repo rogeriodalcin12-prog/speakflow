@@ -441,7 +441,7 @@
     .btn-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
       align-items: center;
     }
 
@@ -466,7 +466,7 @@
       color: var(--indigo);
     }
 
-    /* Botão moderno de ouvir com ícone por trás do link */
+    /* Botão moderno de ouvir / tradução com ícone por trás do link */
     .listen-pill-link {
       position: relative;
       display: inline-flex;
@@ -510,6 +510,34 @@
       border-radius: 999px;
       background: radial-gradient(circle, rgba(249, 115, 22, 0.28), rgba(67, 56, 202, 0.12));
       z-index: -1;
+    }
+
+    .translation-link-card {
+      margin-top: 18px;
+      background: var(--bg-tint);
+      border: 1.5px solid var(--line);
+      border-left: 4px solid var(--indigo);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .translation-link-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #1e1b4b;
+      margin: 0 0 4px;
+    }
+
+    .translation-link-sub {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #9a3412;
+      margin: 0;
     }
 
     .roleplay-box {
@@ -678,48 +706,6 @@
       opacity: 0.8;
       font-weight: 600;
       margin-top: 2px;
-    }
-
-    .lyrics-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-top: 14px;
-    }
-
-    .lyric-line-card {
-      background: #ffffff;
-      border: 1.5px solid #fed7aa;
-      border-left: 4px solid var(--indigo);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-    }
-
-    .lyric-en-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .lyric-en {
-      font-size: 1.04rem;
-      font-weight: 800;
-      color: #1e1b4b;
-      letter-spacing: -0.015em;
-    }
-
-    .lyric-pt {
-      margin-top: 6px;
-      padding-top: 6px;
-      border-top: 1px dashed #fed7aa;
-      font-size: 0.89rem;
-      font-weight: 600;
-      color: #9a3412;
-    }
-
-    .lyric-pt.hidden-pt {
-      display: none;
     }
 
     .player-embed {
@@ -945,7 +931,7 @@
     <aside class="rail">
       <section class="card hero-card">
         <h1>Learn with songs</h1>
-        <p>Pick a track, listen to the song, and read each lyric line with its translation right below.</p>
+        <p>Pick a track, listen continuously while studying, and open the translation &amp; lyrics link right below.</p>
       </section>
 
       <section class="card">
@@ -970,15 +956,27 @@
             </span>
             <span id="listenLinkLabel">Listen on YouTube</span>
           </a>
-          <button type="button" class="btn-audio" id="btnToggleAllLyricsPt">🌐 Toggle Translations</button>
         </div>
       </div>
 
       <div id="musicEmbedContainer" class="player-embed hidden-view"></div>
 
-      <div class="step-sec" style="margin-top: 18px;">
-        <div class="step-tag">Lyrics • Line by Line</div>
-        <div class="lyrics-stack" id="lyricsLinesContainer"></div>
+      <div id="translationLinkCard" class="translation-link-card hidden-view">
+        <div>
+          <p class="translation-link-title">Translation &amp; Lyrics Companion</p>
+          <p class="translation-link-sub">Open the external translation page while keeping the song playing.</p>
+        </div>
+        <a id="btnLyricsTranslation" href="#" target="_blank" rel="noopener noreferrer" class="listen-pill-link">
+          <span class="listen-icon-badge" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v18"/>
+              <path d="M16 7l-4-4-4 4"/>
+              <path d="M5 14h14"/>
+              <path d="M5 18h10"/>
+            </svg>
+          </span>
+          <span>Open Translation</span>
+        </a>
       </div>
     </section>
   </section>
@@ -1007,14 +1005,13 @@
   <script>
     const allScenarios = typeof LESSONS_DATA !== 'undefined' ? LESSONS_DATA : [];
     const allSongs = typeof MUSIC_DATA !== 'undefined' ? MUSIC_DATA : [];
-    const STORAGE_KEY = 'person_english_studio_v5';
+    const STORAGE_KEY = 'person_english_studio_v6';
     let progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"completed":[],"score":0,"listens":0}');
 
     let activeCefr = 'ALL';
     let activeMode = 'session';
     let currentIndex = 0;
     let currentSongIndex = 0;
-    let showAllLyricsTranslations = true;
 
     function switchView(viewName) {
       const studioEl = document.getElementById('view-studio');
@@ -1275,37 +1272,28 @@
       }
 
       const embedBox = document.getElementById('musicEmbedContainer');
-      if (song.youtubeId && song.youtubeId.trim()) {
+      const vidId = (song.youtubeId || '').trim();
+      if (vidId) {
         embedBox.classList.remove('hidden-view');
-        embedBox.innerHTML = `<iframe src="https://www.youtube.com/embed/${song.youtubeId.trim()}" title="${song.title}" allowfullscreen></iframe>`;
+        if (embedBox.dataset.videoId !== vidId) {
+          embedBox.dataset.videoId = vidId;
+          embedBox.innerHTML = `<iframe src="https://www.youtube.com/embed/${vidId}" title="${song.title}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+        }
       } else {
+        embedBox.dataset.videoId = '';
         embedBox.classList.add('hidden-view');
         embedBox.innerHTML = '';
       }
 
-      const linesContainer = document.getElementById('lyricsLinesContainer');
-      linesContainer.innerHTML = '';
-
-      song.lines.forEach(line => {
-        const card = document.createElement('div');
-        card.className = 'lyric-line-card';
-        card.innerHTML = `
-          <div class="lyric-en-row">
-            <div class="lyric-en">${line.en}</div>
-            <button type="button" class="btn-audio" title="Speak line">🔊</button>
-          </div>
-          <div class="lyric-pt ${showAllLyricsTranslations ? '' : 'hidden-pt'}">${line.pt}</div>
-        `;
-        card.querySelector('.btn-audio').addEventListener('click', () => speakEnglish(line.en, 0.95));
-        linesContainer.appendChild(card);
-      });
-
-      document.getElementById('btnToggleAllLyricsPt').onclick = () => {
-        showAllLyricsTranslations = !showAllLyricsTranslations;
-        document.querySelectorAll('.lyric-pt').forEach(el => {
-          el.classList.toggle('hidden-pt', !showAllLyricsTranslations);
-        });
-      };
+      const trCard = document.getElementById('translationLinkCard');
+      const trAnchor = document.getElementById('btnLyricsTranslation');
+      if (song.lyricsUrl && song.lyricsUrl.trim()) {
+        trCard.classList.remove('hidden-view');
+        trAnchor.href = song.lyricsUrl.trim();
+      } else {
+        trCard.classList.add('hidden-view');
+        trAnchor.href = '#';
+      }
     }
 
     document.querySelectorAll('#modeButtons .pill-btn').forEach(btn => {
