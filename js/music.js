@@ -7,7 +7,8 @@ const MUSIC_DATA = [
     artist: 'Savage Garden',
     level: 'B1',
     focus: 'Future promises, emotional support & natural phrasing',
-    youtubeId: '', // Opcional: ID do vídeo no YouTube para player embutido
+    youtubeId: 'WQnAxOQxQIU',
+    youtubeUrl: 'https://youtu.be/WQnAxOQxQIU?is=0u_luFeGQTXswJnG',
     lines: [
       {
         en: "I'll be your dream, I'll be your wish, I'll be your fantasy.",
@@ -35,6 +36,7 @@ const MUSIC_DATA = [
     level: 'B1',
     focus: 'Conditionals, promises & natural phrasing',
     youtubeId: '',
+    youtubeUrl: '',
     lines: [
       {
         en: "If you're leaving, will you let me know?",
