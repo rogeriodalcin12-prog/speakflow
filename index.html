@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Person English Class — Speaking Studio</title>
+  <title>Person English Class — Speaking &amp; Music Studio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,12 +52,11 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Header moderno e enxuto */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(255, 248, 241, 0.86);
+      background: rgba(255, 248, 241, 0.88);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(251, 146, 60, 0.25);
     }
@@ -114,27 +113,29 @@
       flex-wrap: wrap;
     }
 
-    .top-link {
-      text-decoration: none;
+    .nav-tab-btn {
+      border: 1.5px solid transparent;
+      background: transparent;
       color: var(--muted);
+      font-family: inherit;
       font-weight: 700;
-      font-size: 0.86rem;
-      padding: 7px 12px;
+      font-size: 0.88rem;
+      padding: 7px 14px;
       border-radius: 999px;
+      cursor: pointer;
       transition: all 0.15s ease;
     }
 
-    .top-link:hover {
+    .nav-tab-btn:hover {
       background: #ffffff;
       color: var(--ink);
     }
 
-    .top-link.primary {
+    .nav-tab-btn.active {
       background: var(--ink);
       color: #ffffff;
     }
 
-    /* Container principal responsivo */
     .studio-shell {
       max-width: 1280px;
       margin: 0 auto;
@@ -283,7 +284,6 @@
       box-shadow: 0 8px 18px rgba(67, 56, 202, 0.24);
     }
 
-    /* Bancada principal */
     .stage {
       background: var(--bg-card);
       border: 1px solid var(--line-soft);
@@ -443,7 +443,12 @@
       gap: 8px;
     }
 
-    .btn-audio {
+    .btn-audio,
+    .btn-link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
       background: #ffffff;
       border: 1.5px solid var(--line-soft);
       color: var(--ink);
@@ -455,7 +460,8 @@
       font-family: inherit;
     }
 
-    .btn-audio:hover {
+    .btn-audio:hover,
+    .btn-link-pill:hover {
       border-color: var(--indigo);
       color: var(--indigo);
     }
@@ -597,7 +603,93 @@
       display: block;
     }
 
-    /* Faixa inferior informativa (sem formulário) */
+    /* Music Studio */
+    .music-item-btn {
+      width: 100%;
+      text-align: left;
+      background: #f9fafb;
+      border: 1.5px solid var(--line-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.14s ease;
+    }
+
+    .music-item-btn:hover {
+      border-color: var(--orange);
+      background: #fff7ed;
+    }
+
+    .music-item-btn.active {
+      background: linear-gradient(135deg, var(--indigo), #4f46e5);
+      border-color: var(--indigo);
+      color: #ffffff;
+    }
+
+    .music-item-btn small {
+      display: block;
+      opacity: 0.8;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .lyrics-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .lyric-line-card {
+      background: var(--bg-tint);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .lyric-en-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .lyric-en {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .lyric-pt {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(67, 56, 202, 0.25);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--indigo);
+    }
+
+    .lyric-pt.hidden-pt {
+      display: none;
+    }
+
+    .player-embed {
+      margin-top: 16px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1.5px solid var(--line-soft);
+      background: #111827;
+    }
+
+    .player-embed iframe {
+      width: 100%;
+      height: 240px;
+      border: 0;
+      display: block;
+    }
+
+    /* Curriculum Tracks */
     .tracks-band {
       max-width: 1280px;
       margin: 0 auto;
@@ -619,6 +711,10 @@
       color: var(--muted);
     }
 
+    .hidden-view {
+      display: none !important;
+    }
+
     footer {
       text-align: center;
       padding: 24px 20px;
@@ -627,7 +723,6 @@
       border-top: 1px solid rgba(251, 146, 60, 0.25);
     }
 
-    /* Responsividade tablet e mobile */
     @media (max-width: 980px) {
       .studio-shell {
         grid-template-columns: 1fr;
@@ -693,14 +788,15 @@
       </div>
 
       <nav class="top-links">
-        <a href="#studio" class="top-link">Studio</a>
-        <a href="#tracks" class="top-link">Curriculum</a>
-        <a href="#studio" class="top-link primary">Practice</a>
+        <button type="button" class="nav-tab-btn active" data-view="studio">Studio</button>
+        <button type="button" class="nav-tab-btn" data-view="music">Music</button>
+        <a href="#tracks" class="nav-tab-btn">Curriculum</a>
       </nav>
     </div>
   </header>
 
-  <main id="studio" class="studio-shell">
+  <!-- VIEW 1: SPEAKING STUDIO -->
+  <main id="view-studio" class="studio-shell">
     <aside class="rail">
       <section class="card hero-card">
         <h1>Speak with real chunks</h1>
@@ -787,3 +883,394 @@
         <div class="recall-box">
           <p class="recall-goal" id="recallSituation"></p>
           <div class="recall-controls">
+            <input type="text" id="recallInput" class="recall-input" placeholder="Type your response in English...">
+            <button type="button" class="btn-primary" id="btnCheckRecall">Check</button>
+            <button type="button" class="btn-secondary" id="btnShowSample">Model</button>
+          </div>
+          <div class="feedback-banner" id="recallFeedback"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- VIEW 2: MUSIC STUDIO -->
+  <section id="view-music" class="studio-shell hidden-view">
+    <aside class="rail">
+      <section class="card hero-card">
+        <h1>Learn with songs</h1>
+        <p>Pick a track, search or listen to the song, and read each lyric line with its translation right below.</p>
+      </section>
+
+      <section class="card">
+        <div class="group-label">Available Songs</div>
+        <div class="unit-list" id="musicListButtons"></div>
+      </section>
+    </aside>
+
+    <section class="stage">
+      <div class="stage-header">
+        <div>
+          <span class="cefr-badge" id="musicLevelBadge">B1 • Song Study</span>
+          <h2 id="musicTitle">Select a song</h2>
+          <p id="musicFocus" style="margin: 6px 0 0; color: var(--muted); font-size: 0.9rem;"></p>
+        </div>
+        <div class="btn-row">
+          <a id="btnSearchYoutube" href="#" target="_blank" rel="noopener noreferrer" class="btn-link-pill">▶ Find Song on YouTube</a>
+          <button type="button" class="btn-audio" id="btnToggleAllLyricsPt">🌐 Toggle Translations</button>
+        </div>
+      </div>
+
+      <div id="musicEmbedContainer" class="player-embed hidden-view"></div>
+
+      <div class="step-sec" style="margin-top: 18px;">
+        <div class="step-tag">Lyrics • Line by Line</div>
+        <div class="lyrics-stack" id="lyricsLinesContainer"></div>
+      </div>
+    </section>
+  </section>
+
+  <section id="tracks" class="tracks-band">
+    <div class="card track-card">
+      <h3>A2 Consolidation</h3>
+      <p>Routine, past weekend, plans, comparisons, polite requests, and basic experiences with high-frequency chunks.</p>
+    </div>
+    <div class="card track-card">
+      <h3>B1 Expansion</h3>
+      <p>Narratives, work milestones, conditions, opinions, travel snags, and habits with practical phrasal verbs.</p>
+    </div>
+    <div class="card track-card">
+      <h3>B2 Nuance</h3>
+      <p>Viewpoints, past analysis, deduction, trade-offs, meetings, and natural phrasing without literal transfer.</p>
+    </div>
+  </section>
+
+  <footer>
+    Person English Class • CEFR A2 → B2 Speaking &amp; Music Studio
+  </footer>
+
+  <script src="js/lessons.js"></script>
+  <script src="js/music.js"></script>
+  <script>
+    const allScenarios = typeof LESSONS_DATA !== 'undefined' ? LESSONS_DATA : [];
+    const allSongs = typeof MUSIC_DATA !== 'undefined' ? MUSIC_DATA : [];
+    const STORAGE_KEY = 'person_english_studio_v4';
+    let progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"completed":[],"score":0,"listens":0}');
+
+    let activeCefr = 'ALL';
+    let activeMode = 'session';
+    let currentIndex = 0;
+    let currentSongIndex = 0;
+    let showAllLyricsTranslations = true;
+
+    function switchView(viewName) {
+      const studioEl = document.getElementById('view-studio');
+      const musicEl = document.getElementById('view-music');
+      document.querySelectorAll('.nav-tab-btn[data-view]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === viewName);
+      });
+      if (viewName === 'music') {
+        studioEl.classList.add('hidden-view');
+        musicEl.classList.remove('hidden-view');
+        renderMusicList();
+        renderSong(currentSongIndex);
+      } else {
+        musicEl.classList.add('hidden-view');
+        studioEl.classList.remove('hidden-view');
+      }
+    }
+
+    document.querySelectorAll('.nav-tab-btn[data-view]').forEach(btn => {
+      btn.addEventListener('click', () => switchView(btn.dataset.view));
+    });
+
+    function getVisibleScenarios() {
+      let list = activeCefr === 'ALL'
+        ? allScenarios
+        : allScenarios.filter(item => item.cefr === activeCefr);
+
+      if (activeMode === 'review') {
+        const pending = list.filter(item => !progress.completed.includes(item.id));
+        if (pending.length) list = pending;
+      } else if (activeMode === 'diagnostic') {
+        const order = { A2: 1, B1: 2, B2: 3 };
+        list = [...list].sort((a, b) => (order[a.cefr] || 9) - (order[b.cefr] || 9));
+      }
+
+      return list.length ? list : allScenarios;
+    }
+
+    function saveProgress() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      updateStatsUI();
+    }
+
+    function updateStatsUI() {
+      document.getElementById('statCompleted').textContent = `${progress.completed.length}/${allScenarios.length}`;
+      document.getElementById('statScore').textContent = progress.score;
+      document.getElementById('statListens').textContent = progress.listens;
+    }
+
+    function speakEnglish(text, rate = 1.0) {
+      if (!('speechSynthesis' in window)) {
+        alert('Browser speech synthesis not supported.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.rate = rate;
+      window.speechSynthesis.speak(utterance);
+      progress.listens += 1;
+      saveProgress();
+    }
+
+    function markScenarioComplete(scenarioId, points) {
+      if (!progress.completed.includes(scenarioId)) {
+        progress.completed.push(scenarioId);
+        progress.score += points;
+        saveProgress();
+        renderTopicTabs();
+      }
+    }
+
+    function renderTopicTabs() {
+      const list = getVisibleScenarios();
+      if (currentIndex >= list.length) currentIndex = 0;
+
+      const container = document.getElementById('topicButtons');
+      container.innerHTML = '';
+      list.forEach((sc, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isDone = progress.completed.includes(sc.id);
+        btn.className = 'unit-btn' + (idx === currentIndex ? ' active' : '');
+        btn.textContent = (isDone ? '✓ ' : '') + sc.tab;
+        btn.addEventListener('click', () => {
+          currentIndex = idx;
+          renderTopicTabs();
+          renderScenario(idx);
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderScenario(idx) {
+      const list = getVisibleScenarios();
+      if (!list.length) return;
+      const sc = list[idx] || list[0];
+
+      const modeLabel = activeMode === 'diagnostic'
+        ? ' • Diagnostic'
+        : activeMode === 'review'
+        ? ' • Review'
+        : ' • Session';
+
+      document.getElementById('labLevel').textContent = `${sc.level}${modeLabel}`;
+      document.getElementById('labTitle').textContent = sc.title;
+      document.getElementById('twistBox').textContent = sc.twist || 'Twist: Handle an unexpected change naturally.';
+      document.getElementById('brTrapBox').textContent = sc.brTrap || 'Tip: Avoid literal Portuguese phrasing.';
+
+      const chunkList = document.getElementById('chunkList');
+      chunkList.innerHTML = '';
+      sc.chunks.forEach((chunk, cIdx) => {
+        const div = document.createElement('div');
+        div.className = 'chunk-tile';
+        const trId = `tr-${sc.id}-${cIdx}`;
+        div.innerHTML = `
+          <div>
+            <div class="phrase-top">
+              <div class="phrase-text">"${chunk.phrase}"</div>
+              <button type="button" class="globe-btn" data-target="${trId}" title="Toggle translation" aria-label="Toggle translation">🌐</button>
+            </div>
+            <div class="tr-panel" id="${trId}">${chunk.translation || ''}</div>
+            <p class="meaning-text">${chunk.meaning}</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-audio" data-rate="1">🔊 1.0x</button>
+            <button type="button" class="btn-audio" data-rate="0.75">🐢 0.75x</button>
+          </div>
+        `;
+
+        const trBtn = div.querySelector('.globe-btn');
+        const trBox = div.querySelector('.tr-panel');
+        trBtn.addEventListener('click', () => {
+          const open = trBox.classList.toggle('open');
+          trBtn.classList.toggle('active', open);
+        });
+
+        div.querySelectorAll('.btn-audio').forEach(btn => {
+          btn.addEventListener('click', () => {
+            speakEnglish(chunk.phrase, parseFloat(btn.dataset.rate));
+          });
+        });
+
+        chunkList.appendChild(div);
+      });
+
+      document.getElementById('btnPlayAll').onclick = () => {
+        speakEnglish(sc.chunks.map(c => c.phrase).join(' ... '), 0.95);
+      };
+
+      document.getElementById('roleplaySpeaker').textContent = sc.roleplay.speaker;
+      document.getElementById('roleplayPrompt').textContent = `"${sc.roleplay.prompt}"`;
+
+      const promptTrBox = document.getElementById('roleplayPromptTr');
+      const promptTrBtn = document.getElementById('btnTogglePromptTr');
+      promptTrBox.textContent = sc.roleplay.promptTranslation || '';
+      promptTrBox.classList.remove('open');
+      promptTrBtn.classList.remove('active');
+      promptTrBtn.onclick = () => {
+        const open = promptTrBox.classList.toggle('open');
+        promptTrBtn.classList.toggle('active', open);
+      };
+
+      document.getElementById('btnPlayRoleplay').onclick = () => speakEnglish(sc.roleplay.prompt, 1.0);
+
+      const optionsList = document.getElementById('roleplayOptions');
+      const feedbackBox = document.getElementById('roleplayFeedback');
+      optionsList.innerHTML = '';
+      feedbackBox.className = 'feedback-banner';
+      feedbackBox.textContent = '';
+
+      sc.roleplay.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt.text;
+        btn.addEventListener('click', () => {
+          optionsList.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('right', 'wrong'));
+          btn.classList.add(opt.correct ? 'right' : 'wrong');
+          feedbackBox.textContent = opt.feedback;
+          feedbackBox.className = 'feedback-banner show';
+          if (opt.correct) {
+            speakEnglish(opt.text, 1.0);
+            progress.score += 10;
+            saveProgress();
+          }
+        });
+        optionsList.appendChild(btn);
+      });
+
+      document.getElementById('recallSituation').textContent = sc.recall.situation;
+      const recallInput = document.getElementById('recallInput');
+      const recallFeedback = document.getElementById('recallFeedback');
+      recallInput.value = '';
+      recallFeedback.className = 'feedback-banner';
+      recallFeedback.textContent = '';
+
+      document.getElementById('btnCheckRecall').onclick = () => {
+        const answer = recallInput.value.trim().toLowerCase();
+        if (!answer) {
+          recallFeedback.textContent = 'Type your response in English first.';
+          recallFeedback.className = 'feedback-banner show';
+          return;
+        }
+        const matched = sc.recall.keywords.some(kw => answer.includes(kw));
+        if (matched) {
+          recallFeedback.textContent = `Solid attempt! Model: "${sc.recall.sample}" (+20 pts)`;
+          recallFeedback.className = 'feedback-banner show';
+          speakEnglish(sc.recall.sample, 1.0);
+          markScenarioComplete(sc.id, 20);
+        } else {
+          recallFeedback.textContent = `Good try! Model: "${sc.recall.sample}"`;
+          recallFeedback.className = 'feedback-banner show';
+        }
+      };
+
+      document.getElementById('btnShowSample').onclick = () => {
+        recallFeedback.textContent = `Model: "${sc.recall.sample}" — Say it out loud twice!`;
+        recallFeedback.className = 'feedback-banner show';
+        speakEnglish(sc.recall.sample, 0.95);
+      };
+    }
+
+    function renderMusicList() {
+      const container = document.getElementById('musicListButtons');
+      container.innerHTML = '';
+      allSongs.forEach((song, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'music-item-btn' + (idx === currentSongIndex ? ' active' : '');
+        btn.innerHTML = `<div>${song.title}</div><small>${song.artist} • ${song.level}</small>`;
+        btn.addEventListener('click', () => {
+          currentSongIndex = idx;
+          renderMusicList();
+          renderSong(idx);
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderSong(idx) {
+      if (!allSongs.length) return;
+      const song = allSongs[idx] || allSongs[0];
+
+      document.getElementById('musicLevelBadge').textContent = `${song.level} • Song Study`;
+      document.getElementById('musicTitle').textContent = `${song.title} — ${song.artist}`;
+      document.getElementById('musicFocus').textContent = `Focus: ${song.focus}`;
+
+      const query = encodeURIComponent(`${song.title} ${song.artist} official audio`);
+      document.getElementById('btnSearchYoutube').href = `https://www.youtube.com/results?search_query=${query}`;
+
+      const embedBox = document.getElementById('musicEmbedContainer');
+      if (song.youtubeId && song.youtubeId.trim()) {
+        embedBox.classList.remove('hidden-view');
+        embedBox.innerHTML = `<iframe src="https://www.youtube.com/embed/${song.youtubeId.trim()}" title="${song.title}" allowfullscreen></iframe>`;
+      } else {
+        embedBox.classList.add('hidden-view');
+        embedBox.innerHTML = '';
+      }
+
+      const linesContainer = document.getElementById('lyricsLinesContainer');
+      linesContainer.innerHTML = '';
+
+      song.lines.forEach(line => {
+        const card = document.createElement('div');
+        card.className = 'lyric-line-card';
+        card.innerHTML = `
+          <div class="lyric-en-row">
+            <div class="lyric-en">${line.en}</div>
+            <button type="button" class="btn-audio" title="Speak line">🔊</button>
+          </div>
+          <div class="lyric-pt ${showAllLyricsTranslations ? '' : 'hidden-pt'}">${line.pt}</div>
+        `;
+        card.querySelector('.btn-audio').addEventListener('click', () => speakEnglish(line.en, 0.95));
+        linesContainer.appendChild(card);
+      });
+
+      document.getElementById('btnToggleAllLyricsPt').onclick = () => {
+        showAllLyricsTranslations = !showAllLyricsTranslations;
+        document.querySelectorAll('.lyric-pt').forEach(el => {
+          el.classList.toggle('hidden-pt', !showAllLyricsTranslations);
+        });
+      };
+    }
+
+    document.querySelectorAll('#modeButtons .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#modeButtons .pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeMode = btn.dataset.mode;
+        currentIndex = 0;
+        renderTopicTabs();
+        renderScenario(0);
+      });
+    });
+
+    document.querySelectorAll('#cefrButtons .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#cefrButtons .pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCefr = btn.dataset.cefr;
+        currentIndex = 0;
+        renderTopicTabs();
+        renderScenario(0);
+      });
+    });
+
+    updateStatsUI();
+    renderTopicTabs();
+    renderScenario(0);
+  </script>
+</body>
+</html>
