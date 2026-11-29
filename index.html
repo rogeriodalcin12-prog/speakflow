@@ -124,6 +124,7 @@
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.15s ease;
+      text-decoration: none;
     }
 
     .nav-tab-btn:hover {
@@ -441,10 +442,10 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      align-items: center;
     }
 
-    .btn-audio,
-    .btn-link-pill {
+    .btn-audio {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -460,10 +461,55 @@
       font-family: inherit;
     }
 
-    .btn-audio:hover,
-    .btn-link-pill:hover {
+    .btn-audio:hover {
       border-color: var(--indigo);
       color: var(--indigo);
+    }
+
+    /* Botão moderno de ouvir com ícone por trás do link */
+    .listen-pill-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      background: linear-gradient(135deg, #fff7ed 0%, #eef2ff 100%);
+      border: 1.5px solid #fdba74;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 15px 6px 8px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      box-shadow: 0 8px 20px -10px rgba(67, 56, 202, 0.35);
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .listen-pill-link:hover {
+      transform: translateY(-1px);
+      border-color: var(--indigo);
+      box-shadow: 0 12px 24px -10px rgba(67, 56, 202, 0.45);
+    }
+
+    .listen-icon-badge {
+      position: relative;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--orange), var(--indigo));
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.35);
+    }
+
+    .listen-icon-badge::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(249, 115, 22, 0.28), rgba(67, 56, 202, 0.12));
+      z-index: -1;
     }
 
     .roleplay-box {
@@ -642,8 +688,9 @@
     }
 
     .lyric-line-card {
-      background: var(--bg-tint);
-      border: 1.5px solid var(--line);
+      background: #ffffff;
+      border: 1.5px solid #fed7aa;
+      border-left: 4px solid var(--indigo);
       border-radius: var(--radius-md);
       padding: 14px 16px;
     }
@@ -656,18 +703,19 @@
     }
 
     .lyric-en {
-      font-size: 1rem;
+      font-size: 1.04rem;
       font-weight: 800;
-      color: var(--ink);
+      color: #1e1b4b;
+      letter-spacing: -0.015em;
     }
 
     .lyric-pt {
       margin-top: 6px;
       padding-top: 6px;
-      border-top: 1px dashed rgba(67, 56, 202, 0.25);
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--indigo);
+      border-top: 1px dashed #fed7aa;
+      font-size: 0.89rem;
+      font-weight: 600;
+      color: #9a3412;
     }
 
     .lyric-pt.hidden-pt {
@@ -689,7 +737,6 @@
       display: block;
     }
 
-    /* Curriculum Tracks */
     .tracks-band {
       max-width: 1280px;
       margin: 0 auto;
@@ -898,7 +945,7 @@
     <aside class="rail">
       <section class="card hero-card">
         <h1>Learn with songs</h1>
-        <p>Pick a track, search or listen to the song, and read each lyric line with its translation right below.</p>
+        <p>Pick a track, listen to the song, and read each lyric line with its translation right below.</p>
       </section>
 
       <section class="card">
@@ -915,7 +962,14 @@
           <p id="musicFocus" style="margin: 6px 0 0; color: var(--muted); font-size: 0.9rem;"></p>
         </div>
         <div class="btn-row">
-          <a id="btnSearchYoutube" href="#" target="_blank" rel="noopener noreferrer" class="btn-link-pill">▶ Find Song on YouTube</a>
+          <a id="btnSearchYoutube" href="#" target="_blank" rel="noopener noreferrer" class="listen-pill-link">
+            <span class="listen-icon-badge" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5.5v13l11-6.5-11-6.5z"/>
+              </svg>
+            </span>
+            <span id="listenLinkLabel">Listen on YouTube</span>
+          </a>
           <button type="button" class="btn-audio" id="btnToggleAllLyricsPt">🌐 Toggle Translations</button>
         </div>
       </div>
@@ -953,7 +1007,7 @@
   <script>
     const allScenarios = typeof LESSONS_DATA !== 'undefined' ? LESSONS_DATA : [];
     const allSongs = typeof MUSIC_DATA !== 'undefined' ? MUSIC_DATA : [];
-    const STORAGE_KEY = 'person_english_studio_v4';
+    const STORAGE_KEY = 'person_english_studio_v5';
     let progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"completed":[],"score":0,"listens":0}');
 
     let activeCefr = 'ALL';
@@ -1209,8 +1263,16 @@
       document.getElementById('musicTitle').textContent = `${song.title} — ${song.artist}`;
       document.getElementById('musicFocus').textContent = `Focus: ${song.focus}`;
 
-      const query = encodeURIComponent(`${song.title} ${song.artist} official audio`);
-      document.getElementById('btnSearchYoutube').href = `https://www.youtube.com/results?search_query=${query}`;
+      const linkEl = document.getElementById('btnSearchYoutube');
+      const labelEl = document.getElementById('listenLinkLabel');
+      if (song.youtubeUrl && song.youtubeUrl.trim()) {
+        linkEl.href = song.youtubeUrl.trim();
+        labelEl.textContent = 'Listen on YouTube';
+      } else {
+        const query = encodeURIComponent(`${song.title} ${song.artist} official audio`);
+        linkEl.href = `https://www.youtube.com/results?search_query=${query}`;
+        labelEl.textContent = 'Find Song on YouTube';
+      }
 
       const embedBox = document.getElementById('musicEmbedContainer');
       if (song.youtubeId && song.youtubeId.trim()) {
