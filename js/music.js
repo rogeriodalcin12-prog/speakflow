@@ -2,12 +2,39 @@
 
 const MUSIC_DATA = [
   {
+    id: 'truly-madly-deeply-savage-garden',
+    title: 'Truly, Madly, Deeply',
+    artist: 'Savage Garden',
+    level: 'B1',
+    focus: 'Future promises, emotional support & natural phrasing',
+    youtubeId: '', // Opcional: ID do vídeo no YouTube para player embutido
+    lines: [
+      {
+        en: "I'll be your dream, I'll be your wish, I'll be your fantasy.",
+        pt: "Serei seu sonho, serei seu desejo, serei sua fantasia."
+      },
+      {
+        en: "I'll be your hope, I'll be your love, be everything that you need.",
+        pt: "Serei sua esperança, serei o seu amor, serei tudo o que você precisa."
+      },
+      {
+        en: "I'll love you more with every breath, truly, madly, deeply do.",
+        pt: "Eu vou te amar mais a cada respiro, verdadeiramente, loucamente, intensamente."
+      },
+      {
+        en: "I will be strong, I will be faithful 'cause I'm counting on a new beginning.",
+        pt: "Serei forte, serei fiel, porque estou contando com um novo começo."
+      }
+      // Adicione aqui as demais linhas { en: "...", pt: "..." } pesquisando a letra completa no Google
+    ]
+  },
+  {
     id: 'the-promise-when-in-rome',
     title: 'The Promise',
     artist: 'When in Rome',
     level: 'B1',
     focus: 'Conditionals, promises & natural phrasing',
-    youtubeId: '', // Opcional: coloque o ID do vídeo do YouTube (ex: "dQw4w9WgXcQ") para embed
+    youtubeId: '',
     lines: [
       {
         en: "If you're leaving, will you let me know?",
@@ -19,33 +46,7 @@ const MUSIC_DATA = [
       },
       {
         en: "I don't want to make a promise that I can't keep.",
-        pt: "Eu não quero fazer uma promessa que eu não consiga cumprir."
-      },
-      {
-        en: "Say the word and I'll be right there.",
-        pt: "Diga a palavra e eu estarei bem ali."
-      }
-    ]
-  },
-  {
-    id: 'counting-stars-onerepublic',
-    title: 'Counting Stars',
-    artist: 'OneRepublic',
-    level: 'B1',
-    focus: 'Present perfect & everyday idioms',
-    youtubeId: '',
-    lines: [
-      {
-        en: "Lately, I've been, I've been losing sleep.",
-        pt: "Ultimamente, eu tenho perdido o sono."
-      },
-      {
-        en: "Dreaming about the things that we could be.",
-        pt: "Sonhando com as coisas que poderíamos ser."
-      },
-      {
-        en: "No more counting dollars, we'll be counting stars.",
-        pt: "Chega de contar dólares, estaremos contando estrelas."
+        pt: "Não quero fazer uma promessa que eu não consiga cumprir."
       }
     ]
   }
