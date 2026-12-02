@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Person English Class — Daily Aloud Studio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-app: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-tint: #fff7ed;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #fed7aa;
+      --line-soft: #e2e8f0;
+      --orange: #f97316;
+      --orange-deep: #ea580c;
+      --indigo: #4338ca;
+      --indigo-soft: #eef2ff;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --amber: #92400e;
+      --amber-soft: #fef3c7;
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-card: 0 10px 28px -12px rgba(15, 23, 42, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      background:
+        radial-gradient(circle at 8% 6%, rgba(249, 115, 22, 0.10), transparent 34%),
+        radial-gradient(circle at 92% 10%, rgba(67, 56, 202, 0.08), transparent 36%),
+        var(--bg-app);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #debug-error-box {
+      display: none;
+      margin: 12px 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #fef2f2;
+      border: 1.5px solid #dc2626;
+      color: #7f1d1d;
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    #debug-error-box.show {
+      display: block;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(248, 250, 252, 0.96);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--orange), var(--indigo));
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: -0.025em;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--orange-deep);
+      background: var(--bg-tint);
+      border: 1px solid var(--line);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .top-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-tab-btn {
+      border: 1.5px solid var(--line-soft);
+      background: #ffffff;
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 8px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+      min-height: 38px;
+    }
+
+    .nav-tab-btn:hover {
+      border-color: var(--indigo);
+      color: var(--ink);
+    }
+
+    .nav-tab-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .studio-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+      display: grid;
+      grid-template-columns: minmax(290px, 330px) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .rail {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: sticky;
+      top: 76px;
+      min-width: 0;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+    }
+
+    .streak-card {
+      background: linear-gradient(155deg, #ffffff 0%, #fff7ed 100%);
+      border: 1.5px solid var(--line);
+    }
+
+    .streak-card h1 {
+      margin: 0 0 6px;
+      font-size: 1.38rem;
+      line-height: 1.22;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .streak-card p {
+      margin: 0 0 14px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .kpi {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 11px 6px;
+      text-align: center;
+    }
+
+    .kpi strong {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--orange-deep);
+    }
+
+    .kpi span {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .group-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      margin: 0 0 8px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pill-btn {
+      border: 1.5px solid var(--line-soft);
+      background: #f8fafc;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.14s ease;
+      min-height: 36px;
+    }
+
+    .pill-btn.active {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #ffffff;
+    }
+
+    .unit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .unit-btn {
+      width: 100%;
+      text-align: left;
+      background: #f8fafc;
+      border: 1.5px solid var(--line-soft);
+      color: var(--ink);
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 44px;
+    }
+
+    .unit-btn:hover {
+      border-color: var(--orange);
+      background: #fff7ed;
+    }
+
+    .unit-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .day-pill {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(249, 115, 22, 0.15);
+      color: var(--orange-deep);
+      flex-shrink: 0;
+    }
+
+    .unit-btn.active .day-pill {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+
+    .stage {
+      background: var(--bg-card);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+    }
+
+    .daily-bar {
+      background: #f8fafc;
+      border: 1.5px solid var(--line-soft);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .daily-bar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .daily-bar-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .daily-bar-pct {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--orange-deep);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--orange), var(--indigo));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .step-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .step-tab-btn {
+      border: 1.5px solid var(--line-soft);
+      background: #ffffff;
+      color: var(--muted);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.14s ease;
+      line-height: 1.3;
+      min-height: 44px;
+    }
+
+    .step-tab-btn.active {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+      color: var(--indigo);
+    }
+
+    .step-tab-btn.done {
+      border-color: #86efac;
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .stage-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line-soft);
+      margin-bottom: 16px;
+    }
+
+    .cefr-badge {
+      display: inline-block;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .stage-header h2 {
+      margin: 0;
+      font-size: 1.42rem;
+      line-height: 1.25;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .context-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .context-box {
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .context-box.twist {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      border: 1px solid #c7d2fe;
+    }
+
+    .context-box.trap {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid #fde68a;
+    }
+
+    .step-panel {
+      display: none;
+    }
+
+    .step-panel.active {
+      display: block;
+    }
+
+    .aloud-banner {
+      background: var(--bg-tint);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #9a3412;
+      margin-bottom: 16px;
+    }
+
+    .chunks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .chunk-tile {
+      background: #ffffff;
+      border: 1.5px solid var(--line-soft);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .chunk-tile.spoken {
+      border-color: #86efac;
+      background: #f0fdf4;
+    }
+
+    .phrase-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .phrase-text {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--ink);
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .globe-btn {
+      background: #f8fafc;
+      color: var(--indigo);
+      border: 1px solid #c7d2fe;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      min-height: 36px;
+    }
+
+    .globe-btn.active {
+      background: var(--indigo);
+      color: #ffffff;
+    }
+
+    .tr-panel {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .tr-panel.open {
+      display: block;
+    }
+
+    .meaning-text {
+      margin: 8px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-audio {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      background: #f8fafc;
+      border: 1.5px solid var(--line-soft);
+      color: var(--ink);
+      border-radius: 11px;
+      padding: 9px 13px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      min-height: 40px;
+    }
+
+    .btn-audio:hover {
+      border-color: var(--indigo);
+      color: var(--indigo);
+    }
+
+    .btn-aloud-check {
+      background: #fff7ed;
+      border: 1.5px solid #fdba74;
+      color: var(--orange-deep);
+      border-radius: 11px;
+      padding: 9px 13px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      min-height: 40px;
+    }
+
+    .btn-aloud-check.done {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .step-footer {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .roleplay-box {
+      background: #f8fafc;
+      border: 1.5px solid var(--line-soft);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+
+    .partner-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .speaker {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--indigo);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .prompt-quote {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .options-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+      line-height: 1.4;
+      min-height: 44px;
+    }
+
+    .opt-btn.right {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: #14532d;
+      font-weight: 700;
+    }
+
+    .opt-btn.wrong {
+      background: #fef2f2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
+
+    .recall-box {
+      background: #fffbeb;
+      border: 1.5px solid #fde68a;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+
+    .recall-goal {
+      margin: 0 0 12px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--amber);
+    }
+
+    .recall-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .recall-input {
+      flex: 1;
+      min-width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #fcd34d;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 0.98rem;
+      min-height: 44px;
+    }
+
+    .btn-primary {
+      background: var(--indigo);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .btn-orange {
+      background: var(--orange-deep);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--indigo);
+      border: 1.5px solid var(--indigo);
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .feedback-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .feedback-banner.show {
+      display: block;
+    }
+
+    .checkin-box {
+      background: linear-gradient(155deg, #f0fdf4 0%, #eef2ff 100%);
+      border: 1.5px solid #bbf7d0;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+
+    .checkin-box h3 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .checkin-list {
+      margin: 0 0 16px;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .listen-pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      background: linear-gradient(135deg, #fff7ed 0%, #eef2ff 100%);
+      border: 1.5px solid #fdba74;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 16px 8px 8px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      min-height: 42px;
+    }
+
+    .listen-icon-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--orange), var(--indigo));
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .translation-link-card {
+      margin-top: 18px;
+      background: var(--bg-tint);
+      border: 1.5px solid var(--line);
+      border-left: 4px solid var(--indigo);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .translation-link-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #1e1b4b;
+      margin: 0 0 4px;
+    }
+
+    .translation-link-sub {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #9a3412;
+      margin: 0;
+    }
+
+    .music-item-btn {
+      width: 100%;
+      text-align: left;
+      background: #f8fafc;
+      border: 1.5px solid var(--line-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .music-item-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .music-item-btn small {
+      display: block;
+      opacity: 0.85;
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    .player-embed {
+      margin-top: 16px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1.5px solid var(--line-soft);
+      background: #111827;
+    }
+
+    .player-embed iframe {
+      width: 100%;
+      height: 240px;
+      border: 0;
+      display: block;
+    }
+
+    .hidden-view {
+      display: none !important;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 16px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    @media (max-width: 960px) {
+      .studio-shell {
+        grid-template-columns: 1fr;
+        padding: 14px 12px 40px;
+        gap: 14px;
+      }
+
+      .rail {
+        position: static;
+      }
+
+      .unit-list {
+        flex-direction: row;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 6px;
+      }
+
+      .unit-btn {
+        width: auto;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+    }
+
+    @media (max-width: 680px) {
+      body {
+        font-size: 16px;
+      }
+
+      .topbar-inner {
+        padding: 10px 12px;
+      }
+
+      .brand-sub {
+        display: none;
+      }
+
+      .card,
+      .stage {
+        padding: 16px 14px;
+        border-radius: 18px;
+      }
+
+      .streak-card h1 {
+        font-size: 1.32rem;
+      }
+
+      .stage-header h2 {
+        font-size: 1.28rem;
+      }
+
+      .step-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .context-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .chunks-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .step-footer {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .step-footer .btn-primary,
+      .step-footer .btn-secondary {
+        width: 100%;
+        text-align: center;
+      }
+
+      .btn-orange {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="debug-error-box"></div>
+
+  <script>
+    function showPageError(msg) {
+      try {
+        var box = document.getElementById('debug-error-box');
+        if (box) {
+          box.textContent = 'Aviso de carregamento: ' + msg;
+          box.classList.add('show');
+        }
+      } catch (_) {}
+    }
+
+    window.addEventListener('error', function (event) {
+      var detail = event && event.message
+        ? event.message + (event.filename ? ' (' + event.filename + ':' + event.lineno + ')' : '')
+        : 'Erro inesperado na página';
+      showPageError(detail);
+    });
+
+    window.addEventListener('unhandledrejection', function (event) {
+      var reason = event && event.reason ? String(event.reason.message || event.reason) : 'Falha assíncrona';
+      showPageError(reason);
+    });
+  </script>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">P</div>
+        <span class="brand-title">Person English Class</span>
+        <span class="brand-sub">Daily Aloud Routine</span>
+      </div>
+
+      <nav class="top-links">
+        <button type="button" class="nav-tab-btn active" data-view="studio">Daily Plan</button>
+        <button type="button" class="nav-tab-btn" data-view="music">Music</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="view-studio" class="studio-shell">
+    <aside class="rail">
+      <section class="card streak-card">
+        <h1>Speak out loud every day</h1>
+        <p>Follow the 4-step daily checklist: listen, shadow out loud, react to twists, and complete your day.</p>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <strong id="statCompleted">0/0</strong>
+            <span>Days Done</span>
+          </div>
+          <div class="kpi">
+            <strong id="statScore">0</strong>
+            <span>Points</span>
+          </div>
+          <div class="kpi">
+            <strong id="statListens">0</strong>
+            <span>Aloud Reps</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="group-label">Focus Filter</div>
+        <div class="pill-group" id="cefrButtons">
+          <button type="button" class="pill-btn active" data-cefr="ALL">All Days</button>
+          <button type="button" class="pill-btn" data-cefr="A2">A2</button>
+          <button type="button" class="pill-btn" data-cefr="B1">B1</button>
+          <button type="button" class="pill-btn" data-cefr="B2">B2</button>
+        </div>
+
+        <div class="group-label">Daily Schedule</div>
+        <div class="unit-list" id="topicButtons"></div>
+      </section>
+    </aside>
+
+    <section class="stage">
+      <div class="daily-bar">
+        <div class="daily-bar-top">
+          <span class="daily-bar-title" id="dailyMissionLabel">Day 1 Checklist</span>
+          <span class="daily-bar-pct" id="dailyProgressPct">0% completed</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="dailyProgressFill"></div>
+        </div>
+        <div class="step-tabs" id="stepTabs">
+          <button type="button" class="step-tab-btn active" data-step="1">1. Aloud Chunks</button>
+          <button type="button" class="step-tab-btn" data-step="2">2. Fast Reply</button>
+          <button type="button" class="step-tab-btn" data-step="3">3. Recall Out Loud</button>
+          <button type="button" class="step-tab-btn" data-step="4">4. Day Wrap-Up</button>
+        </div>
+      </div>
+
+      <div class="stage-header">
+        <div>
+          <span class="cefr-badge" id="labLevel">Day 1 • A2</span>
+          <h2 id="labTitle">Loading daily mission...</h2>
+        </div>
+        <button type="button" class="btn-audio" id="btnPlayAll">🔊 Play All Chunks</button>
+      </div>
+
+      <div class="context-grid">
+        <div class="context-box twist" id="twistBox"></div>
+        <div class="context-box trap" id="brTrapBox"></div>
+      </div>
+
+      <div class="step-panel active" id="stepPanel1">
+        <div class="aloud-banner">
+          🎙️ Aloud Rule: Play each chunk, repeat it out loud twice at normal speed, and mark "Spoken Aloud".
+        </div>
+        <div class="chunks-grid" id="chunkList"></div>
+        <div class="step-footer">
+          <span style="font-size:0.88rem;color:var(--muted);font-weight:600;">Repeat all phrases out loud before moving on.</span>
+          <button type="button" class="btn-primary" id="btnNextStep1">Next: Fast Reply →</button>
+        </div>
+      </div>
+
+      <div class="step-panel" id="stepPanel2">
+        <div class="roleplay-box">
+          <div class="partner-head">
+            <div>
+              <span class="speaker" id="roleplaySpeaker">Partner</span>
+              <p class="prompt-quote" id="roleplayPrompt"></p>
+            </div>
+            <button type="button" class="globe-btn" id="btnTogglePromptTr" title="Toggle translation" aria-label="Toggle translation">🌐</button>
+          </div>
+          <div class="tr-panel" id="roleplayPromptTr"></div>
+          <div class="btn-row" style="margin-top: 8px;">
+            <button type="button" class="btn-audio" id="btnPlayRoleplay">🔊 Hear Partner</button>
+          </div>
+
+          <div class="options-stack" id="roleplayOptions"></div>
+          <div class="feedback-banner" id="roleplayFeedback"></div>
+        </div>
+        <div class="step-footer">
+          <button type="button" class="btn-secondary" id="btnPrevStep2">← Back</button>
+          <button type="button" class="btn-primary" id="btnNextStep2">Next: Recall Out Loud →</button>
+        </div>
+      </div>
+
+      <div class="step-panel" id="stepPanel3">
+        <div class="recall-box">
+          <p class="recall-goal" id="recallSituation"></p>
+          <div class="recall-controls">
+            <input type="text" id="recallInput" class="recall-input" placeholder="Say it out loud first, then type here...">
+            <button type="button" class="btn-primary" id="btnCheckRecall">Check</button>
+            <button type="button" class="btn-secondary" id="btnShowSample">Model Audio</button>
+          </div>
+          <div class="feedback-banner" id="recallFeedback"></div>
+        </div>
+        <div class="step-footer">
+          <button type="button" class="btn-secondary" id="btnPrevStep3">← Back</button>
+          <button type="button" class="btn-primary" id="btnNextStep3">Next: Wrap-Up →</button>
+        </div>
+      </div>
+
+      <div class="step-panel" id="stepPanel4">
+        <div class="checkin-box">
+          <h3>Daily Aloud Check-In</h3>
+          <ul class="checkin-list">
+            <li>Repeated all chunks out loud with clear rhythm.</li>
+            <li>Answered the twist prompt without translating word-for-word.</li>
+            <li>Spoke the active recall sentence out loud before checking the model.</li>
+          </ul>
+          <div class="btn-row">
+            <button type="button" class="btn-orange" id="btnCompleteDay">✓ Complete Today's Session (+25 pts)</button>
+            <button type="button" class="btn-secondary" id="btnNextDay">Go to Next Day →</button>
+          </div>
+          <div class="feedback-banner" id="dayCompleteFeedback"></div>
+        </div>
+        <div class="step-footer">
+          <button type="button" class="btn-secondary" id="btnPrevStep4">← Back</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section id="view-music" class="studio-shell hidden-view">
+    <aside class="rail">
+      <section class="card streak-card">
+        <h1>Learn with songs</h1>
+        <p>Keep the YouTube player on screen and open the lyrics &amp; translation in a new tab.</p>
+      </section>
+
+      <section class="card">
+        <div class="group-label">Available Songs</div>
+        <div class="unit-list" id="musicListButtons"></div>
+      </section>
+    </aside>
+
+    <section class="stage">
+      <div class="stage-header">
+        <div>
+          <span class="cefr-badge" id="musicLevelBadge">B1 • Song Study</span>
+          <h2 id="musicTitle">Select a song</h2>
+          <p id="musicFocus" style="margin: 6px 0 0; color: var(--muted); font-size: 0.92rem;"></p>
+        </div>
+        <div class="btn-row">
+          <a id="btnSearchYoutube" href="#" target="_blank" rel="noopener noreferrer" class="listen-pill-link">
+            <span class="listen-icon-badge" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5.5v13l11-6.5-11-6.5z"/>
+              </svg>
+            </span>
+            <span id="listenLinkLabel">Listen on YouTube</span>
+          </a>
+        </div>
+      </div>
+
+      <div id="musicEmbedContainer" class="player-embed hidden-view"></div>
+
+      <div id="translationLinkCard" class="translation-link-card">
+        <div>
+          <p class="translation-link-title">Lyrics &amp; Translation (New Tab)</p>
+          <p class="translation-link-sub">Opens in a new browser tab so your YouTube player stays active on screen.</p>
+        </div>
+        <a id="btnLyricsTranslation" href="https://www.letras.mus.br/one-direction/truly-madly-deeply/" target="_blank" rel="noopener noreferrer" class="listen-pill-link">
+          <span class="listen-icon-badge" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v18"/>
+              <path d="M16 7l-4-4-4 4"/>
+              <path d="M5 14h14"/>
+              <path d="M5 18h10"/>
+            </svg>
+          </span>
+          <span>Open Lyrics &amp; Translation</span>
+        </a>
+      </div>
+    </section>
+  </section>
+
+  <footer>
+    Person English Class • Daily Aloud Speaking &amp; Music Studio
+  </footer>
+
+  <script src="js/lessons.js" onerror="showPageError('Não foi possível carregar js/lessons.js')"></script>
+  <script src="js/music.js" onerror="showPageError('Não foi possível carregar js/music.js')"></script>
+  <script>
+    (function () {
+      const allScenarios = typeof LESSONS_DATA !== 'undefined' && Array.isArray(LESSONS_DATA) ? LESSONS_DATA : [];
+      const allSongs = typeof MUSIC_DATA !== 'undefined' && Array.isArray(MUSIC_DATA) ? MUSIC_DATA : [];
+      const DEFAULT_LYRICS_URL = 'https://www.letras.mus.br/one-direction/truly-madly-deeply/';
+      const STORAGE_KEY = 'person_english_aloud_v1';
+
+      let progress = { completed: [], score: 0, listens: 0, stepsDone: {} };
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        progress = {
+          completed: Array.isArray(saved.completed) ? saved.completed : [],
+          score: Number(saved.score) || 0,
+          listens: Number(saved.listens) || 0,
+          stepsDone: saved.stepsDone && typeof saved.stepsDone === 'object' ? saved.stepsDone : {}
+        };
+      } catch (_) {}
+
+      let activeCefr = 'ALL';
+      let currentIndex = 0;
+      let currentStep = 1;
+      let currentSongIndex = 0;
+
+      function switchView(viewName) {
+        const studioEl = document.getElementById('view-studio');
+        const musicEl = document.getElementById('view-music');
+        document.querySelectorAll('.nav-tab-btn[data-view]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.view === viewName);
+        });
+        if (viewName === 'music') {
+          studioEl.classList.add('hidden-view');
+          musicEl.classList.remove('hidden-view');
+          renderMusicList();
+          renderSong(currentSongIndex);
+        } else {
+          musicEl.classList.add('hidden-view');
+          studioEl.classList.remove('hidden-view');
+        }
+      }
+
+      document.querySelectorAll('.nav-tab-btn[data-view]').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.view));
+      });
+
+      function getVisibleScenarios() {
+        const list = activeCefr === 'ALL'
+          ? allScenarios
+          : allScenarios.filter(item => item.cefr === activeCefr);
+        return list.length ? list : allScenarios;
+      }
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+        } catch (_) {}
+        updateStatsUI();
+      }
+
+      function updateStatsUI() {
+        document.getElementById('statCompleted').textContent = `${progress.completed.length}/${allScenarios.length}`;
+        document.getElementById('statScore').textContent = progress.score;
+        document.getElementById('statListens').textContent = progress.listens;
+      }
+
+      function markStepDone(scenarioId, stepNum) {
+        if (!progress.stepsDone[scenarioId]) {
+          progress.stepsDone[scenarioId] = [];
+        }
+        if (!progress.stepsDone[scenarioId].includes(stepNum)) {
+          progress.stepsDone[scenarioId].push(stepNum);
+          saveProgress();
+        }
+        updateDailyStepperUI(scenarioId);
+      }
+
+      function updateDailyStepperUI(scenarioId) {
+        const doneSteps = progress.stepsDone[scenarioId] || [];
+        const pct = Math.min(100, Math.round((doneSteps.length / 4) * 100));
+        document.getElementById('dailyProgressPct').textContent = `${pct}% completed`;
+        document.getElementById('dailyProgressFill').style.width = `${pct}%`;
+
+        document.querySelectorAll('#stepTabs .step-tab-btn').forEach(btn => {
+          const s = Number(btn.dataset.step);
+          btn.classList.toggle('active', s === currentStep);
+          btn.classList.toggle('done', doneSteps.includes(s));
+        });
+
+        for (let i = 1; i <= 4; i++) {
+          const panel = document.getElementById(`stepPanel${i}`);
+          if (panel) panel.classList.toggle('active', i === currentStep);
+        }
+      }
+
+      function goToStep(stepNum, scenarioId) {
+        currentStep = stepNum;
+        updateDailyStepperUI(scenarioId);
+      }
+
+      function speakEnglish(text, rate = 1.0) {
+        try {
+          if (!('speechSynthesis' in window)) return;
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = 'en-US';
+          utterance.rate = rate;
+          window.speechSynthesis.speak(utterance);
+          progress.listens += 1;
+          saveProgress();
+        } catch (_) {}
+      }
+
+      function renderTopicTabs() {
+        const list = getVisibleScenarios();
+        if (!list.length) {
+          document.getElementById('labTitle').textContent = 'No lessons found in js/lessons.js';
+          return;
+        }
+        if (currentIndex >= list.length) currentIndex = 0;
+
+        const container = document.getElementById('topicButtons');
+        container.innerHTML = '';
+        list.forEach((sc, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isDone = progress.completed.includes(sc.id);
+          btn.className = 'unit-btn' + (idx === currentIndex ? ' active' : '');
+          btn.innerHTML = `<span>${isDone ? '✓ ' : ''}${sc.tab || sc.title || `Topic ${idx + 1}`}</span><span class="day-pill">Day ${idx + 1}</span>`;
+          btn.addEventListener('click', () => {
+            currentIndex = idx;
+            currentStep = 1;
+            renderTopicTabs();
+            renderScenario(idx);
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      function renderScenario(idx) {
+        const list = getVisibleScenarios();
+        const sc = list[idx] || list[0];
+        if (!sc) return;
+
+        const scenarioId = sc.id || `day-${idx + 1}`;
+        document.getElementById('dailyMissionLabel').textContent = `Day ${idx + 1} Checklist`;
+        document.getElementById('labLevel').textContent = `Day ${idx + 1} • ${sc.level || sc.cefr || 'A2'}`;
+        document.getElementById('labTitle').textContent = sc.title || 'Daily Practice';
+        document.getElementById('twistBox').textContent = sc.twist || 'Twist: Handle an unexpected change naturally.';
+        document.getElementById('brTrapBox').textContent = sc.brTrap || 'Tip: Avoid literal Portuguese phrasing.';
+
+        document.querySelectorAll('#stepTabs .step-tab-btn').forEach(btn => {
+          btn.onclick = () => goToStep(Number(btn.dataset.step), scenarioId);
+        });
+
+        const chunkList = document.getElementById('chunkList');
+        chunkList.innerHTML = '';
+        const chunks = Array.isArray(sc.chunks) ? sc.chunks : [];
+        chunks.forEach((chunk, cIdx) => {
+          const div = document.createElement('div');
+          div.className = 'chunk-tile';
+          const trId = `tr-${scenarioId}-${cIdx}`;
+          div.innerHTML = `
+            <div>
+              <div class="phrase-top">
+                <div class="phrase-text">"${chunk.phrase || ''}"</div>
+                <button type="button" class="globe-btn" data-target="${trId}" title="Toggle translation" aria-label="Toggle translation">🌐</button>
+              </div>
+              <div class="tr-panel" id="${trId}">${chunk.translation || ''}</div>
+              <p class="meaning-text">${chunk.meaning || ''}</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn-audio" data-rate="1">🔊 1.0x</button>
+              <button type="button" class="btn-audio" data-rate="0.75">🐢 0.75x</button>
+              <button type="button" class="btn-aloud-check">🎙️ Spoken Aloud</button>
+            </div>
+          `;
+
+          const trBtn = div.querySelector('.globe-btn');
+          const trBox = div.querySelector('.tr-panel');
+          trBtn.addEventListener('click', () => {
+            const open = trBox.classList.toggle('open');
+            trBtn.classList.toggle('active', open);
+          });
+
+          div.querySelectorAll('.btn-audio').forEach(btn => {
+            btn.addEventListener('click', () => {
+              speakEnglish(chunk.phrase || '', parseFloat(btn.dataset.rate));
+            });
+          });
+
+          const spokenBtn = div.querySelector('.btn-aloud-check');
+          spokenBtn.addEventListener('click', () => {
+            div.classList.toggle('spoken');
+            spokenBtn.classList.toggle('done');
+            progress.listens += 1;
+            saveProgress();
+          });
+
+          chunkList.appendChild(div);
+        });
+
+        document.getElementById('btnPlayAll').onclick = () => {
+          speakEnglish(chunks.map(c => c.phrase).join(' ... '), 0.95);
+        };
+
+        document.getElementById('btnNextStep1').onclick = () => {
+          markStepDone(scenarioId, 1);
+          goToStep(2, scenarioId);
+        };
+
+        const rp = sc.roleplay || { speaker: 'Partner', prompt: '', options: [] };
+        document.getElementById('roleplaySpeaker').textContent = rp.speaker || 'Partner';
+        document.getElementById('roleplayPrompt').textContent = `"${rp.prompt || ''}"`;
+
+        const promptTrBox = document.getElementById('roleplayPromptTr');
+        const promptTrBtn = document.getElementById('btnTogglePromptTr');
+        promptTrBox.textContent = rp.promptTranslation || '';
+        promptTrBox.classList.remove('open');
+        promptTrBtn.classList.remove('active');
+        promptTrBtn.onclick = () => {
+          const open = promptTrBox.classList.toggle('open');
+          promptTrBtn.classList.toggle('active', open);
+        };
+
+        document.getElementById('btnPlayRoleplay').onclick = () => speakEnglish(rp.prompt || '', 1.0);
+
+        const optionsList = document.getElementById('roleplayOptions');
+        const feedbackBox = document.getElementById('roleplayFeedback');
+        optionsList.innerHTML = '';
+        feedbackBox.className = 'feedback-banner';
+        feedbackBox.textContent = '';
+
+        const rpOptions = Array.isArray(rp.options) ? rp.options : [];
+        rpOptions.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'opt-btn';
+          btn.textContent = opt.text || '';
+          btn.addEventListener('click', () => {
+            optionsList.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('right', 'wrong'));
+            btn.classList.add(opt.correct ? 'right' : 'wrong');
+            feedbackBox.textContent = opt.feedback || '';
+            feedbackBox.className = 'feedback-banner show';
+            if (opt.correct) {
+              speakEnglish(opt.text || '', 1.0);
+              progress.score += 10;
+              markStepDone(scenarioId, 2);
+              saveProgress();
+            }
+          });
+          optionsList.appendChild(btn);
+        });
+
+        document.getElementById('btnPrevStep2').onclick = () => goToStep(1, scenarioId);
+        document.getElementById('btnNextStep2').onclick = () => {
+          markStepDone(scenarioId, 2);
+          goToStep(3, scenarioId);
+        };
+
+        const recall = sc.recall || { situation: '', keywords: [], sample: '' };
+        const recallKeywords = Array.isArray(recall.keywords) ? recall.keywords : [];
+        document.getElementById('recallSituation').textContent = recall.situation || '';
+        const recallInput = document.getElementById('recallInput');
+        const recallFeedback = document.getElementById('recallFeedback');
+        recallInput.value = '';
+        recallFeedback.className = 'feedback-banner';
+        recallFeedback.textContent = '';
+
+        document.getElementById('btnCheckRecall').onclick = () => {
+          const answer = recallInput.value.trim().toLowerCase();
+          if (!answer) {
+            recallFeedback.textContent = 'Speak your answer out loud and type it above first.';
+            recallFeedback.className = 'feedback-banner show';
+            return;
+          }
+          const matched = recallKeywords.some(kw => answer.includes(String(kw).toLowerCase()));
+          if (matched) {
+            recallFeedback.textContent = `Great aloud recall! Model: "${recall.sample || ''}" (+15 pts)`;
+            progress.score += 15;
+          } else {
+            recallFeedback.textContent = `Nice effort! Repeat this model out loud twice: "${recall.sample || ''}"`;
+          }
+          recallFeedback.className = 'feedback-banner show';
+          speakEnglish(recall.sample || '', 1.0);
+          markStepDone(scenarioId, 3);
+        };
+
+        document.getElementById('btnShowSample').onclick = () => {
+          recallFeedback.textContent = `Model: "${recall.sample || ''}" — Repeat it out loud twice!`;
+          recallFeedback.className = 'feedback-banner show';
+          speakEnglish(recall.sample || '', 0.95);
+          markStepDone(scenarioId, 3);
+        };
+
+        document.getElementById('btnPrevStep3').onclick = () => goToStep(2, scenarioId);
+        document.getElementById('btnNextStep3').onclick = () => {
+          markStepDone(scenarioId, 3);
+          goToStep(4, scenarioId);
+        };
+
+        const dayFeedback = document.getElementById('dayCompleteFeedback');
+        dayFeedback.className = 'feedback-banner';
+        dayFeedback.textContent = '';
+
+        document.getElementById('btnCompleteDay').onclick = () => {
+          markStepDone(scenarioId, 4);
+          if (!progress.completed.includes(scenarioId)) {
+            progress.completed.push(scenarioId);
+            progress.score += 25;
+            saveProgress();
+            renderTopicTabs();
+          }
+          dayFeedback.textContent = `Day ${idx + 1} completed! Keep your daily speaking streak going.`;
+          dayFeedback.className = 'feedback-banner show';
+        };
+
+        document.getElementById('btnNextDay').onclick = () => {
+          const nextIdx = (idx + 1) % list.length;
+          currentIndex = nextIdx;
+          currentStep = 1;
+          renderTopicTabs();
+          renderScenario(nextIdx);
+        };
+
+        document.getElementById('btnPrevStep4').onclick = () => goToStep(3, scenarioId);
+
+        updateDailyStepperUI(scenarioId);
+      }
+
+      function renderMusicList() {
+        const container = document.getElementById('musicListButtons');
+        container.innerHTML = '';
+        allSongs.forEach((song, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'music-item-btn' + (idx === currentSongIndex ? ' active' : '');
+          btn.innerHTML = `<div>${song.title}</div><small>${song.artist} • ${song.level}</small>`;
+          btn.addEventListener('click', () => {
+            currentSongIndex = idx;
+            renderMusicList();
+            renderSong(idx);
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      function renderSong(idx) {
+        const song = allSongs[idx] || allSongs[0] || {
+          title: 'Truly, Madly, Deeply',
+          artist: 'One Direction',
+          level: 'B1',
+          focus: 'Listening, lyrics & translation study',
+          youtubeId: 'WQnAxOQxQIU',
+          youtubeUrl: '',
+          lyricsUrl: DEFAULT_LYRICS_URL
+        };
+
+        document.getElementById('musicLevelBadge').textContent = `${song.level || 'B1'} • Song Study`;
+        document.getElementById('musicTitle').textContent = `${song.title || ''} — ${song.artist || ''}`;
+        document.getElementById('musicFocus').textContent = `Focus: ${song.focus || ''}`;
+
+        const linkEl = document.getElementById('btnSearchYoutube');
+        const labelEl = document.getElementById('listenLinkLabel');
+        if (song.youtubeUrl && song.youtubeUrl.trim()) {
+          linkEl.href = song.youtubeUrl.trim();
+          labelEl.textContent = 'Listen on YouTube';
+        } else {
+          const query = encodeURIComponent(`${song.title || ''} ${song.artist || ''} official audio`);
+          linkEl.href = `https://www.youtube.com/results?search_query=${query}`;
+          labelEl.textContent = 'Find Song on YouTube';
+        }
+
+        const embedBox = document.getElementById('musicEmbedContainer');
+        const vidId = (song.youtubeId || '').trim();
+        if (vidId) {
+          embedBox.classList.remove('hidden-view');
+          if (embedBox.dataset.videoId !== vidId) {
+            embedBox.dataset.videoId = vidId;
+            embedBox.innerHTML = `<iframe src="https://www.youtube.com/embed/${vidId}" title="${song.title || 'Song'}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+          }
+        } else if (!embedBox.dataset.videoId) {
+          embedBox.classList.add('hidden-view');
+          embedBox.innerHTML = '';
+        }
+
+        const trCard = document.getElementById('translationLinkCard');
+        const trAnchor = document.getElementById('btnLyricsTranslation');
+        const targetUrl = (song.lyricsUrl && song.lyricsUrl.trim())
+          ? song.lyricsUrl.trim()
+          : DEFAULT_LYRICS_URL;
+        trCard.classList.remove('hidden-view');
+        trAnchor.href = targetUrl;
+        trAnchor.target = '_blank';
+        trAnchor.rel = 'noopener noreferrer';
+      }
+
+      document.querySelectorAll('#cefrButtons .pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#cefrButtons .pill-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeCefr = btn.dataset.cefr;
+          currentIndex = 0;
+          currentStep = 1;
+          renderTopicTabs();
+          renderScenario(0);
+        });
+      });
+
+      try {
+        updateStatsUI();
+        renderTopicTabs();
+        renderScenario(0);
+      } catch (err) {
+        showPageError(err && err.message ? err.message : String(err));
+      }
+    })();
+  </script>
+</body>
+</html>
